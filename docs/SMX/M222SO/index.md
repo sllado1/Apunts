@@ -11,3 +11,4 @@ Començarem amb una pregunta bàsica: **què són les dades amb què treballa un
 - [Bloc 3. Operacions en binari](3_Operacions_en_binari.md): sumes, restes, multiplicacions i divisions, amb imatges, exemples guiats i activitats amb solucions.
 - [Bloc 4. Codificació de caràcters: ASCII i Unicode](4_Codificacio_de_caracters.md): codis de caràcters, ASCII de 7 bits, EBCDIC i diferència entre Unicode i UTF.
 - [Bloc 5. Màquines virtuals amb VirtualBox](5_VirtualBox.md): instal·lació, virtualització a la BIOS/UEFI, Guest Additions a Ubuntu i connexió de dispositius USB.
+- [Bloc 6. Sistemes operatius lliures: les bases de Linux](6_Sistemes_operatius_lliures.md): programari lliure, distribucions GNU/Linux, escriptori, terminal, fitxers i tasques bàsiques d'administració.
