@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 510" role="img" aria-labelledby="title desc">
   <title id="title">Els criteris d’acceptació ajuden a orientar i comprovar la feina de la IA</title>
-  <desc id="desc">Comparació entre una instrucció vaga, que deixa la resposta de la IA oberta a interpretacions, i criteris d’acceptació concrets, que descriuen què ha de passar i com comprovar-ho.</desc>
+  <desc id="desc">Comparació entre una instrucció genèrica, que deixa la resposta de la IA oberta a interpretacions, i un criteri d’acceptació concret: en desar una reparació nova, el sistema li assigna un identificador únic i la mostra a la llista de reparacions pendents.</desc>
   <defs>
     <style>
       .ink{fill:#203443}.muted{fill:#526977}.label{font:700 20px system-ui,sans-serif;letter-spacing:.04em}.text{font:600 22px system-ui,sans-serif}.small{font:500 17px system-ui,sans-serif}.tiny{font:600 15px system-ui,sans-serif}
@@ -34,19 +34,20 @@
   <rect x="625" y="30" width="545" height="410" rx="24" fill="#edf8f1" stroke="#d0e6d7" stroke-width="2"/>
   <text class="label" x="657" y="73" fill="#347552">CRITERIS COMPROVABLES</text>
   <rect x="656" y="94" width="483" height="114" rx="15" fill="#fff" stroke="#cce2d3" stroke-width="2"/>
-  <text class="small ink" x="681" y="124">«Si el tècnic marca una reparació</text>
-  <text class="small ink" x="681" y="151">com a “pendent de peces”, el client</text>
-  <text class="small ink" x="681" y="178">veu aquest estat en consultar-la.»</text>
+  <text class="small ink" x="681" y="119">«En desar una reparació nova,</text>
+  <text class="small ink" x="681" y="144">el sistema li assigna un identificador</text>
+  <text class="small ink" x="681" y="169">únic i la mostra a la llista de</text>
+  <text class="small ink" x="681" y="194">reparacions pendents.»</text>
   <path d="M898 209v24" fill="none" stroke="#7aa88a" stroke-width="3" marker-end="url(#arrow)"/>
   <!-- checkable result card -->
   <rect x="721" y="243" width="350" height="137" rx="14" fill="#fff" stroke="#bdd8c5" stroke-width="2"/>
   <rect x="721" y="243" width="350" height="34" rx="14" fill="#dff0e4"/>
   <path d="M721 263v14h350v-14" fill="#dff0e4"/>
   <circle cx="744" cy="260" r="5" fill="#74a687"/><circle cx="761" cy="260" r="5" fill="#74a687"/>
-  <text class="tiny muted" x="789" y="265">ESTAT DE LA REPARACIÓ</text>
-  <text class="small ink" x="747" y="310">Ordinador · R-204</text>
-  <rect x="747" y="326" width="184" height="32" rx="16" fill="#fff0d6"/>
-  <text class="tiny" x="839" y="347" text-anchor="middle" fill="#895c18">PENDENT DE PECES</text>
+  <text class="tiny muted" x="789" y="265">REPARACIONS PENDENTS</text>
+  <text class="small ink" x="747" y="310">R-205 · Reparació nova</text>
+  <rect x="747" y="326" width="184" height="32" rx="16" fill="#e6f4ea"/>
+  <text class="tiny" x="839" y="347" text-anchor="middle" fill="#347552">ID ÚNIC · A LA LLISTA</text>
   <circle cx="1032" cy="343" r="17" fill="#3a9564"/>
   <path d="m1023 343 6 6 12-14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
   <text class="small muted" x="657" y="416">La IA rep una instrucció clara i un resultat que es pot verificar.</text>
