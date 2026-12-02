@@ -69,8 +69,8 @@ Per exemple, després d'acordar que cal consultar si hi ha peces per a una repar
 - Qui dona d'alta una peça nova al sistema?
 - Qui registra que han arribat peces al magatzem?
 - Com es descompta una peça quan s'utilitza en una reparació?
-- Es poden eliminar peces que ja s'han fet servir o convé marcar-les com a inactives per conservar l'historial?
-
+- Es pot canviar el número de peces directament o bé només pot haver entrades i sortides de peces.
+ 
 Les respostes concreten les funcionalitats. Pot ser que calgui **crear una fitxa de peça** i **modificar-ne les dades**. Per canviar quantitats, però, pot ser més adequat registrar moviments d'entrada i sortida que permetre editar lliurement el nombre d'unitats. I potser no convé eliminar peces amb moviments associats, perquè es perdria l'historial.
 
 Per tant, el CRUD surt durant l'**anàlisi i refinament dels requisits**, quan descobrim les tasques reals de cada rol i les regles de les dades. És una manera possible d'organitzar aquestes operacions, no una llista que s'hagi d'implementar sempre sencera.
@@ -80,7 +80,7 @@ Per tant, el CRUD surt durant l'**anàlisi i refinament dels requisits**, quan d
 
 ## RA1.1: de l'observació a una funcionalitat
 
-TecnoServei descrivia sis problemes: incidències duplicades, reparacions sense responsable, dificultat per prioritzar, trucades per consultar l'estat, manca d'historial d'un ordinador i compromisos sense comprovar les peces disponibles.
+TecnoServei descrivia sis problemes: incidències duplicades, reparacions sense responsable, dificultat per prioritzar, trucades per consultar l'estat, sense l'historial d'un ordinador i compromisos sense comprovar les peces disponibles.
 
 Es demanava triar-ne tres. **No hi havia una única tria correcta**: la resposta havia de mostrar una relació clara entre l'observació escollida, la necessitat, la funcionalitat, l'usuari i els criteris.
 
@@ -116,7 +116,7 @@ No és obligatori utilitzar una plantilla concreta. El que importa és que el cr
 
 ![Uns criteris d'acceptació concrets orienten la IA i permeten comprovar el resultat](images/criteris_acceptacio_ia.svg)
 
-Quan fem servir IA per concretar o implementar una funcionalitat, els criteris d'acceptació li donen instruccions menys ambigües i ens ajuden a revisar si el resultat fa el que el client necessita.
+Quan fem servir IA per implementar una funcionalitat, els criteris d'acceptació li donen instruccions menys ambigües i ens ajuden a revisar si el resultat fa el que el client necessita.
 
 ## RA1.2: revisar una proposta generada amb IA
 
@@ -131,42 +131,9 @@ La proposta per a ComerçDigital contenia quatre files. A l'examen calia identif
 | **F03. Gestionar devolucions** | Necessitat i funcionalitat repeteixen gairebé el mateix, l'actor és «Client» i el criteri no concreta res. | El client vol fer el seguiment de les devolucions. Cal descriure accions i estats concrets, com ara sol·licitar una devolució i consultar si està pendent, acceptada o resolta. També pot intervenir un treballador per marcar l'estat de la devolució. |
 | **F04. Modificar el preu d'un producte** | La funcionalitat permet canviar un preu, però no resol necessàriament la feina manual durant les promocions. | El problema demana reduir el temps de modificar molts preus. Es podria proposar aplicar una promoció a diversos productes o programar-ne la vigència, si el client confirma que és el que necessita. |
 
-La pregunta demanava **tres** errors o mancances: no calia trobar-los tots quatre. Una justificació bona connecta el defecte amb una frase o problema concret del cas.
-
-### Exemple de millora: estat de les comandes
-
-**Observació del client:** «Els clients ens envien correus electrònics perquè no saben si la seva comanda ja s'ha enviat.»
-
-**Necessitat identificada:** els clients necessiten saber en quin estat es troba la seva comanda i si ja ha estat enviada.
-
-**Funcionalitat proposada:** el client pot consultar l'estat de les seves comandes. El personal de la botiga pot actualitzar-lo quan la comanda passi a preparació, enviada o lliurada.
-
-**Usuari:** el client consulta l'estat; el treballador l'actualitza. 
-
-**Criteris d'acceptació possibles:**
-
-1. El client identificat pot veure només les comandes associades al seu compte.
-2. Per a cada comanda, el sistema mostra un estat i la data de la darrera actualització.
-3. Quan un treballador marca una comanda com a enviada, el client veu l'estat «Enviada» i la data del canvi.
-
-### La proposta d'IA era suficient per començar a implementar?
-
-Una resposta raonada és que **no era suficient tal com estava**. Algunes idees apuntaven en la direcció correcta, però hi havia actors dubtosos, criteris massa genèrics i funcionalitats que no explicaven prou bé el comportament esperat. Abans de programar, l'equip hauria de concretar regles i casos, especialment què passa quan no hi ha existències, com s'actualitza l'estat d'una comanda i quines passes té una devolució.
-
-La IA pot ajudar a generar una primera proposta, però l'equip ha de contrastar-la amb les observacions del client i revisar que es pugui comprovar si resol el problema.
-
-## Errors habituals que revisarem a classe
-
-- **Repetir l'observació com si fos la necessitat.** Reformula quin resultat necessita l'empresa o l'usuari.
-- **Proposar una pantalla en lloc d'una funcionalitat.** «Afegir una pàgina» descriu una solució visual, però no què hi podrà fer l'usuari.
-- **Confondre actor amb qui manté les dades.** Distingim qui consulta o inicia l'acció de qui actualitza la informació.
-- **Escriure criteris subjectius.** Paraules com «correctament», «fàcilment» o «clar» s'han de concretar en comportaments visibles.
-- **No justificar l'error de la proposta.** Indica quina informació del cas demostra que hi ha un problema.
-- **Dissenyar més del que diu el client.** Podem proposar una solució, però les suposicions importants s'han d'assenyalar i validar.
-
 ## Exemples anonimitzats dels exàmens de la classe
 
-En cada cas es mostra primer una proposta escrita per un alumne. Obre **Retorn** per veure un comentari breu.
+En cada cas es mostra primer una proposta escrita per un alumne. 
 
 ### Exemple 1: consultar l'estat d'una reparació
 
@@ -175,24 +142,18 @@ En cada cas es mostra primer una proposta escrita per un alumne. Obre **Retorn**
 ??? note "Retorn"
     La proposta respon a les trucades dels clients i diferencia qui consulta (el client) de qui actualitza (el tècnic). El criteri «l'entrega és correcta» és massa general: es podria concretar indicant que, després d'un canvi, el client veu l'estat nou i la data d'actualització.
 
-### Exemple 2: ordenar i prioritzar les reparacions
 
-> «Posaria un tauler tipus Kanban per als tècnics. Les reparacions tindrien prioritat alta, mitjana o baixa i es podrien ordenar per data d'entrada.»
-
-??? note "Retorn"
-    La prioritat ajuda a decidir quina reparació atendre primer. El tauler és una solució possible, però cal explicar qui assigna la prioritat i acordar la regla d'ordenació amb el client; no s'ha de donar per fet que la data determina automàticament la urgència.
-
-### Exemple 3: evitar incidències duplicades
+### Exemple 2: evitar incidències duplicades
 
 > «El sistema detectarà dues avaries amb el mateix ID, avisarà que són duplicades i no permetrà registrar-ne una altra.»
 
 ??? note "Retorn"
     Si cada registre rep un ID nou, dues avaries duplicades no tindran el mateix ID. Cal definir com es reconeix una possible coincidència, per exemple comprovant si hi ha una avaria oberta per al mateix ordinador. És millor avisar i deixar que la persona revisi el cas que bloquejar-lo automàticament.
 
-### Exemple 4: controlar les peces disponibles
+### Exemple 3: controlar les peces disponibles
 
 > «Afegiria un filtre per consultar l'estoc de peces i saber si n'hi ha per a cada reparació.»
 
 ??? note "Retorn"
-    La idea s'ajusta al problema de comprometre reparacions sense saber si hi ha peces. Per fer-la comprovable, cal dir què mostra el sistema; per exemple, el tècnic veu les unitats disponibles i, si no n'hi ha prou, la marca com a «pendent de peces».
+    La idea s'ajusta al problema de compromís de reparacions sense saber si hi ha peces. Per fer-la comprovable, cal dir què mostra el sistema; per exemple, el tècnic veu les unitats disponibles i, si no n'hi ha prou, la marca com a «pendent de peces».
 
