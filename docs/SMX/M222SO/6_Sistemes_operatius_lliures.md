@@ -27,8 +27,16 @@ El **programari lliure** respecta la llibertat de les persones que el fan servir
 
 Les llicències indiquen les condicions concretes per utilitzar i compartir cada programa.
 
-!!! tip "Lliure no vol dir necessàriament gratuït"
-    «Lliure» parla de les llibertats d'ús, estudi, modificació i compartició. Un programa lliure pot ser gratuït o es pot vendre. «Gratuït» només ens diu que no cal pagar per obtenir-lo; no explica si podem estudiar-ne o modificar-ne el codi.
+!!! tip "Lliure i gratuït són dues coses diferents"
+    **Gratuït** parla del preu: vol dir que podem obtenir o utilitzar el programa sense pagar. **Lliure** parla del que tenim permís per fer amb el programa: executar-lo, estudiar-ne el codi, modificar-lo i compartir-lo, d'acord amb la seva llicència. Per tant, un programa pot ser gratuït però no lliure, o lliure i de pagament.
+
+    | | Es pot utilitzar sense pagar? | Es pot estudiar, modificar i compartir? |
+    | --- | --- | --- |
+    | **Gratuït i lliure** | Sí | Sí, segons la llicència. |
+    | **Gratuït però no lliure** | Sí | No necessàriament; pot prohibir accedir al codi o compartir còpies. |
+    | **De pagament i lliure** | No, cal pagar per obtenir-lo | Sí, segons la llicència. |
+
+    **Exemple:** trobar una aplicació gratuïta a Internet no vol dir automàticament que en puguem veure el codi o fer-ne còpies. En canvi, un programa lliure pot ser venut: qui el compra conserva les llibertats que li concedeix la llicència. Recorda-ho així: **gratuït = quant costa; lliure = què et permet fer**.
 
 ## 4. Què són Linux i GNU/Linux?
 

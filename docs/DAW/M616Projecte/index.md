@@ -42,6 +42,7 @@ El diagrama no és una cadena rígida de documents. És una manera de mostrar co
 - [Bloc 4. Tasques petites i criteris d'acceptació](4_Tasques_i_criteris.md)
 - [Bloc 5. Treballar amb Scrum](5_Scrum.md)
 - [Bloc 6. Cas pràctic: de la petició al Sprint](6_Cas_practic.md)
+- [Bloc 7. Retorn de l'examen RA1: necessitats i funcionalitats](7_Retorn_examen_RA1.md)
 
 ## Una distinció important
 
