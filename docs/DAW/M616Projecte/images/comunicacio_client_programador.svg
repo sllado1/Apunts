@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-labelledby="title desc">
+  <title id="title">El client demana un gronxador per al jardí i el programador construeix un parc d’atraccions</title>
+  <desc id="desc">El client vol un gronxador al jardí perquè els seus fills s’entretinguin mentre els pares compren. El programador, sense aclarir la necessitat, construeix un parc d’atraccions molt més gran i complex.</desc>
+  <defs>
+    <style>
+      .ink{fill:#203443}.muted{fill:#526977}.label{font:700 21px system-ui,sans-serif;letter-spacing:.04em}.quote{font:600 23px system-ui,sans-serif}.caption{font:500 18px system-ui,sans-serif}.ground{stroke:#9bb7a4;stroke-width:4;stroke-linecap:round}
+    </style>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#eaf6ff"/><stop offset="1" stop-color="#f9fcff"/></linearGradient>
+  </defs>
+  <rect width="1200" height="560" rx="28" fill="#f7fafb"/>
+
+  <!-- Client's request: one simple swing on a sturdy trunk -->
+  <rect x="30" y="34" width="500" height="474" rx="24" fill="url(#sky)" stroke="#d5e4ec" stroke-width="2"/>
+  <text class="label ink" x="62" y="77">EL CLIENT DEMANA</text>
+  <rect x="59" y="98" width="445" height="137" rx="17" fill="#fff" stroke="#d5e4ec" stroke-width="2"/>
+  <path d="M91 235l-14 17 42-17" fill="#fff" stroke="#d5e4ec" stroke-width="2"/>
+  <text class="quote ink" x="84" y="130">«Vull un gronxador al jardí</text>
+  <text class="quote ink" x="84" y="158">perquè els fills dels clients</text>
+  <text class="quote ink" x="84" y="186">es puguin entretenir mentre</text>
+  <text class="quote ink" x="84" y="214">els pares compren.»</text>
+  <!-- ground and tree -->
+  <path class="ground" d="M63 438h435"/>
+  <path d="M169 438c4-21 8-49 12-75 3-17 8-32 15-47l22 1c-7 20-10 35-13 51-5 25-7 48-7 70z" fill="#9a6848"/>
+  <path d="M184 316c-19-9-39-10-63-6m79 5c28-16 57-19 90-11" fill="none" stroke="#76513a" stroke-width="15" stroke-linecap="round"/>
+  <path d="M121 310c-13-6-22-6-33-3m202-9c15-4 25-3 36 1" fill="none" stroke="#76513a" stroke-width="9" stroke-linecap="round"/>
+  <!-- leaves -->
+  <g fill="#76a985">
+    <circle cx="121" cy="300" r="18"/><circle cx="145" cy="290" r="21"/><circle cx="169" cy="303" r="18"/>
+    <circle cx="283" cy="294" r="19"/><circle cx="310" cy="289" r="21"/><circle cx="336" cy="303" r="18"/>
+  </g>
+  <!-- swing -->
+  <path d="M245 303v98m48-98v98" stroke="#536978" stroke-width="4"/>
+  <rect x="236" y="398" width="66" height="14" rx="6" fill="#d68b53" stroke="#8f5b39" stroke-width="3"/>
+  <text class="caption muted" x="63" y="478">Una necessitat concreta, una solució simple.</text>
+
+  <!-- arrow of misunderstanding -->
+  <path d="M545 264h94" fill="none" stroke="#d39745" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 16"/>
+  <path d="m625 244 25 20-25 20" fill="none" stroke="#d39745" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="label" x="593" y="226" text-anchor="middle" fill="#9a6928">MAL ENTÈS</text>
+
+  <!-- Programmer's overbuilt answer: amusement park -->
+  <rect x="670" y="34" width="500" height="474" rx="24" fill="#fff5e8" stroke="#eadbc8" stroke-width="2"/>
+  <text class="label ink" x="702" y="77">EL PROGRAMADOR CONSTRUEIX</text>
+  <rect x="699" y="98" width="443" height="81" rx="17" fill="#fff" stroke="#eadbc8" stroke-width="2"/>
+  <path d="M1096 179l16 17-44-17" fill="#fff" stroke="#eadbc8" stroke-width="2"/>
+  <text class="quote ink" x="724" y="132">«Li faré un parc</text>
+  <text class="quote ink" x="724" y="161">d’atraccions complet!»</text>
+  <path class="ground" d="M700 438h440"/>
+  <!-- Ferris wheel -->
+  <circle cx="795" cy="306" r="84" fill="#fff" stroke="#5884a1" stroke-width="6"/>
+  <circle cx="795" cy="306" r="11" fill="#e19b46"/>
+  <g stroke="#5884a1" stroke-width="4">
+    <path d="M795 222v168m-84-84h168M736 247l118 118m0-118L736 365"/>
+    <path d="M762 382l-21 56m75-56 21 56"/>
+  </g>
+  <g fill="#e67e65" stroke="#fff" stroke-width="3">
+    <circle cx="795" cy="222" r="10"/><circle cx="879" cy="306" r="10"/><circle cx="795" cy="390" r="10"/><circle cx="711" cy="306" r="10"/>
+  </g>
+  <!-- roller coaster -->
+  <path d="M902 415c8-57 14-99 31-99s20 78 39 78 23-111 43-111 27 99 44 99" fill="none" stroke="#cf5e58" stroke-width="8" stroke-linecap="round"/>
+  <path d="M902 415v23m31-122v122m39-44v44m43-155v155m44-56v56" stroke="#9b6b5d" stroke-width="4"/>
+  <!-- ticket booth -->
+  <path d="M1008 359h112v79h-112z" fill="#8ac0a0" stroke="#527c65" stroke-width="4"/>
+  <path d="M998 359l16-25h100l16 25z" fill="#f2bd61" stroke="#9d7840" stroke-width="4"/>
+  <rect x="1048" y="385" width="33" height="53" fill="#fff4da" stroke="#527c65" stroke-width="3"/>
+  <text class="caption muted" x="702" y="478">Més gran i complexa del que calia.</text>
+</svg>
