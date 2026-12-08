@@ -1314,10 +1314,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-connectar-hi-el-projecte-local" class="md-nav__link">
+  <a href="#3-connectar-hi-el-projecte-local-terminal-de-visual-studio-code" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Connectar-hi el projecte local
+        3. Connectar-hi el projecte local (Terminal de Visual Studio Code)
       
     </span>
   </a>
@@ -1418,17 +1418,6 @@
     <span class="md-ellipsis">
       
         9. Particularitats d’un allotjament compartit
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#10-quan-es-adequat-aquest-metode" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        10. Quan és adequat aquest mètode?
       
     </span>
   </a>
@@ -2496,10 +2485,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-connectar-hi-el-projecte-local" class="md-nav__link">
+  <a href="#3-connectar-hi-el-projecte-local-terminal-de-visual-studio-code" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Connectar-hi el projecte local
+        3. Connectar-hi el projecte local (Terminal de Visual Studio Code)
       
     </span>
   </a>
@@ -2606,17 +2595,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#10-quan-es-adequat-aquest-metode" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        10. Quan és adequat aquest mètode?
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -2643,7 +2621,7 @@ Git rep i desa les versions; el hook executa un script després de rebre un <cod
 <p>Les comandes i rutes són exemples pedagògics. Cal substituir l’usuari, el servidor i les carpetes pels valors reals de l’allotjament. Aquestes instruccions expliquen una pràctica: no són ordres per executar en un servidor sense adaptar-les.</p>
 <h2 id="1-el-recorregut-abans-de-tocar-les-comandes">1. El recorregut abans de tocar les comandes</h2>
 <p>En una publicació manual, una persona copia fitxers al servidor. Amb aquest mètode, envia els commits a un repositori remot i un script actualitza la carpeta publicada.</p>
-<p><img alt="Flux de publicació amb Git Hooks: el push arriba a un repositori bare i el hook publica la branca a l'entorn corresponent" src="../images/git_hooks_publicacio.svg" /></p>
+<p><img alt="Flux de publicació amb Git Hooks: el push arriba a un repositori bare i el hook publica la branca a l'entorn corresponent" src="../images/hooks/git_hooks_publicacio.svg" /></p>
 <p>Hi intervenen quatre peces:</p>
 <table>
 <thead>
@@ -2682,12 +2660,15 @@ Git rep i desa les versions; el hook executa un script després de rebre un <cod
 </span></code></pre></div>
 <p>Un repositori <strong>bare</strong> es crea amb <code>git init --bare</code>. No té una còpia dels fitxers preparada per editar: desa els objectes, les branques i les etiquetes de Git. Això el fa adequat com a destinació d’un <code>push</code>.</p>
 <p>La terminació <code>.git</code> és una convenció útil per reconèixer el repositori remot. Desa el camí complet que has creat; el necessitaràs per configurar el remot local.</p>
-<h2 id="3-connectar-hi-el-projecte-local">3. Connectar-hi el projecte local</h2>
+<h2 id="3-connectar-hi-el-projecte-local-terminal-de-visual-studio-code">3. Connectar-hi el projecte local (Terminal de Visual Studio Code)</h2>
 <p>Des de la carpeta del projecte, afegeix un remot, segurament ja tens l'origin que connecta amb Github, ara n'has de fer un altre. La forma general és <code>usuari@servidor:ruta</code>:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>git<span class="w"> </span>remote<span class="w"> </span>add<span class="w"> </span>web<span class="w"> </span>usuari@servidor:/ruta/completa/repositoris/projecte.git
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>git<span class="w"> </span>remote<span class="w"> </span>-v
 </span></code></pre></div>
-<p>El nom <code>web</code> és un àlies que triem nosaltres; també podria ser <code>dinahosting</code>, <code>servidor</code> o un altre nom. La ruta ha de correspondre al repositori bare del servidor. Pots consultar-la amb <code>pwd</code> mentre hi estàs connectat.</p>
+<div class="admonition warning">
+<p class="admonition-title">Ruta completa</p>
+<p>La ruta ha de permetre arribar al directori amb l'usuari de ssh. Un exemple seria <code>dawcendrassos@dawcendrassos.cat:~/repositoris/p3.git</code> Perquè la ruta comença a la carpeta de l'usuari, si es poses <code>dawcendrassos@dawcendrassos.cat:/repositoris/p3.git</code> voldia dir que la carpeta repositoris es troba a l'arrel del linux i no és veritat</p>
+</div>
 <p>Si el projecte ja té commits i la branca principal es diu <code>main</code>, envia-la així:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>git<span class="w"> </span>push<span class="w"> </span>-u<span class="w"> </span>web<span class="w"> </span>main
 </span></code></pre></div>
@@ -2704,10 +2685,14 @@ Git rep i desa les versions; el hook executa un script després de rebre un <cod
 <p>Entra al directori dels hooks:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/repositoris/projecte.git/hooks"</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>ls<span class="w"> </span>-l
-</span></code></pre></div>
-<p>El hook que crearem s’ha d’anomenar exactament <code>post-receive</code>, sense <code>.sample</code>, i ha de tenir permís d’execució. El permís <code>700</code> permet que l’usuari propietari el llegeixi, l’editi i l’executi.</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>touch<span class="w"> </span>post-receive
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>chmod<span class="w"> </span><span class="m">700</span><span class="w"> </span>post-receive
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="sb">```</span>!<span class="o">[</span>Ruta<span class="w"> </span>del<span class="w"> </span>fitxer<span class="w"> </span>hooks<span class="w"> </span>al<span class="w"> </span>servidor<span class="o">](</span>ruta_hooks.png<span class="o">)</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>El<span class="w"> </span>hook<span class="w"> </span>que<span class="w"> </span>crearem<span class="w"> </span>s’ha<span class="w"> </span>d’anomenar<span class="w"> </span>exactament<span class="w"> </span><span class="sb">`</span>post-receive<span class="sb">`</span>,<span class="w"> </span>sense<span class="w"> </span><span class="sb">`</span>.sample<span class="sb">`</span>,<span class="w"> </span>i<span class="w"> </span>ha<span class="w"> </span>de<span class="w"> </span>tenir<span class="w"> </span>permís<span class="w"> </span>d’execució.<span class="w"> </span>El<span class="w"> </span>permís<span class="w"> </span><span class="sb">`</span><span class="m">700</span><span class="sb">`</span><span class="w"> </span>permet<span class="w"> </span>que<span class="w"> </span>l’usuari<span class="w"> </span>propietari<span class="w"> </span>el<span class="w"> </span>llegeixi,<span class="w"> </span>l’editi<span class="w"> </span>i<span class="w"> </span>l’executi.
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="sb">```</span>bash
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>touch<span class="w"> </span>post-receive
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>chmod<span class="w"> </span><span class="m">700</span><span class="w"> </span>post-receive
 </span></code></pre></div>
 <h2 id="5-primera-versio-publicar-sempre-main">5. Primera versió: publicar sempre <code>main</code></h2>
 <p>Un hook <code>post-receive</code> rep per l’entrada estàndard una línia per cada referència actualitzada. Cada línia conté tres camps separats per espais:</p>
@@ -2734,17 +2719,27 @@ Git rep i desa les versions; el hook executa un script després de rebre un <cod
 </tbody>
 </table>
 <p>En una primera demostració podem fer que cada <code>push</code> desplegui <code>main</code> a la carpeta del lloc web:</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="ch">#!/bin/sh</span>
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
-</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>git<span class="w"> </span>--git-dir<span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/repositoris/projecte.git"</span><span class="w"> </span><span class="se">\</span>
-</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">    </span>--work-tree<span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/www"</span><span class="w"> </span><span class="se">\</span>
-</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">    </span>read-tree<span class="w"> </span>--reset<span class="w"> </span>-u<span class="w"> </span>main
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="ch">#!/bin/sh</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>git<span class="w"> </span>-c<span class="w"> </span>core.bare<span class="o">=</span><span class="nb">false</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">    </span>--git-dir<span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/repositoris/p3.git"</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">    </span>--work-tree<span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/p3dev"</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="w">    </span>read-tree<span class="w"> </span>--reset<span class="w"> </span>-u<span class="w"> </span>main
 </span></code></pre></div>
 <p>Cal adaptar les dues rutes. <code>--git-dir</code> indica on hi ha el repositori bare, i <code>--work-tree</code> on volem materialitzar els fitxers. <code>read-tree --reset -u main</code> prepara l’índex amb el contingut de <code>main</code> i actualitza la carpeta de treball. No canvia la branca <code>HEAD</code> del repositori bare.</p>
 <p>Desa el contingut al fitxer <code>post-receive</code> i comprova que sigui executable:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>chmod<span class="w"> </span><span class="m">700</span><span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/repositoris/projecte.git/hooks/post-receive"</span>
+<p><div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>ls<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/repositoris/projecte.git/hooks/post-receive*"</span>
 </span></code></pre></div>
+Si l'usuari que es connecta per ssh no té permisos total se li han de donar.
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>chmod<span class="w"> </span><span class="m">700</span><span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/repositoris/projecte.git/hooks/post-receive"</span>
+</span></code></pre></div></p>
 <p><strong>Límit d’aquesta primera versió:</strong> desplega <code>main</code> després de qualsevol <code>push</code>, fins i tot si el que s’ha enviat és una altra branca. Per això, no és adequada quan volem separar producció i proves. La següent versió identifica les branques rebudes.</p>
+<p>Comprova si s'script funciona
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>bash<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/repositoris/p3.git/hooks/post-receive"</span>
+</span></code></pre></div></p>
+<p>Fes el desplegament amb el push (push al remot)</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>push<span class="w"> </span>web<span class="w"> </span>main
+</span></code></pre></div>
 <h2 id="6-triar-lentorn-segons-la-branca">6. Triar l’entorn segons la branca</h2>
 <p>Suposem que volem aquesta regla:</p>
 <table>
@@ -2770,88 +2765,104 @@ Git rep i desa les versions; el hook executa un script després de rebre un <cod
 </tbody>
 </table>
 <p>Crea prèviament les carpetes de destinació i assegura’t que l’usuari que executa el hook hi pot escriure:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/www"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/staging"</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/www"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/staging"</span>
 </span></code></pre></div>
 <p>Ara substitueix el contingut de <code>post-receive</code> per aquest script:</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="ch">#!/bin/sh</span>
-</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>
-</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="nv">GIT_DIR</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/repositoris/projecte.git"</span>
-</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="nv">PROD_DIR</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/www"</span>
-</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="nv">STAGING_DIR</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/staging"</span>
-</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="nv">ZERO</span><span class="o">=</span><span class="m">0000000000000000000000000000000000000000</span>
-</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="nv">result</span><span class="o">=</span><span class="m">0</span>
-</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>
-</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="k">while</span><span class="w"> </span><span class="nv">IFS</span><span class="o">=</span><span class="s1">' '</span><span class="w"> </span><span class="nb">read</span><span class="w"> </span>-r<span class="w"> </span>oldrev<span class="w"> </span>newrev<span class="w"> </span>ref
-</span><span id="__span-9-10"><a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a><span class="k">do</span>
-</span><span id="__span-9-11"><a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a><span class="w">    </span><span class="c1"># Una referència eliminada té el commit nou format per zeros.</span>
-</span><span id="__span-9-12"><a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$newrev</span><span class="s2">"</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"</span><span class="nv">$ZERO</span><span class="s2">"</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
-</span><span id="__span-9-13"><a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a><span class="w">        </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Referència eliminada (</span><span class="nv">$ref</span><span class="s2">); no es desplega."</span>
-</span><span id="__span-9-14"><a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a><span class="w">        </span><span class="k">continue</span>
-</span><span id="__span-9-15"><a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a><span class="w">    </span><span class="k">fi</span>
-</span><span id="__span-9-16"><a id="__codelineno-9-16" name="__codelineno-9-16" href="#__codelineno-9-16"></a>
-</span><span id="__span-9-17"><a id="__codelineno-9-17" name="__codelineno-9-17" href="#__codelineno-9-17"></a><span class="w">    </span><span class="c1"># Acceptem només les dues branques que tenen un entorn assignat.</span>
-</span><span id="__span-9-18"><a id="__codelineno-9-18" name="__codelineno-9-18" href="#__codelineno-9-18"></a><span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="s2">"</span><span class="nv">$ref</span><span class="s2">"</span><span class="w"> </span><span class="k">in</span>
-</span><span id="__span-9-19"><a id="__codelineno-9-19" name="__codelineno-9-19" href="#__codelineno-9-19"></a><span class="w">        </span>refs/heads/main<span class="o">)</span>
-</span><span id="__span-9-20"><a id="__codelineno-9-20" name="__codelineno-9-20" href="#__codelineno-9-20"></a><span class="w">            </span><span class="nv">workdir</span><span class="o">=</span><span class="s2">"</span><span class="nv">$PROD_DIR</span><span class="s2">"</span>
-</span><span id="__span-9-21"><a id="__codelineno-9-21" name="__codelineno-9-21" href="#__codelineno-9-21"></a><span class="w">            </span><span class="nv">env_name</span><span class="o">=</span><span class="s2">"producció"</span>
-</span><span id="__span-9-22"><a id="__codelineno-9-22" name="__codelineno-9-22" href="#__codelineno-9-22"></a><span class="w">            </span><span class="p">;;</span>
-</span><span id="__span-9-23"><a id="__codelineno-9-23" name="__codelineno-9-23" href="#__codelineno-9-23"></a><span class="w">        </span>refs/heads/develop<span class="o">)</span>
-</span><span id="__span-9-24"><a id="__codelineno-9-24" name="__codelineno-9-24" href="#__codelineno-9-24"></a><span class="w">            </span><span class="nv">workdir</span><span class="o">=</span><span class="s2">"</span><span class="nv">$STAGING_DIR</span><span class="s2">"</span>
-</span><span id="__span-9-25"><a id="__codelineno-9-25" name="__codelineno-9-25" href="#__codelineno-9-25"></a><span class="w">            </span><span class="nv">env_name</span><span class="o">=</span><span class="s2">"proves"</span>
-</span><span id="__span-9-26"><a id="__codelineno-9-26" name="__codelineno-9-26" href="#__codelineno-9-26"></a><span class="w">            </span><span class="p">;;</span>
-</span><span id="__span-9-27"><a id="__codelineno-9-27" name="__codelineno-9-27" href="#__codelineno-9-27"></a><span class="w">        </span>*<span class="o">)</span>
-</span><span id="__span-9-28"><a id="__codelineno-9-28" name="__codelineno-9-28" href="#__codelineno-9-28"></a><span class="w">            </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"No es desplega </span><span class="nv">$ref</span><span class="s2">."</span>
-</span><span id="__span-9-29"><a id="__codelineno-9-29" name="__codelineno-9-29" href="#__codelineno-9-29"></a><span class="w">            </span><span class="k">continue</span>
-</span><span id="__span-9-30"><a id="__codelineno-9-30" name="__codelineno-9-30" href="#__codelineno-9-30"></a><span class="w">            </span><span class="p">;;</span>
-</span><span id="__span-9-31"><a id="__codelineno-9-31" name="__codelineno-9-31" href="#__codelineno-9-31"></a><span class="w">    </span><span class="k">esac</span>
-</span><span id="__span-9-32"><a id="__codelineno-9-32" name="__codelineno-9-32" href="#__codelineno-9-32"></a>
-</span><span id="__span-9-33"><a id="__codelineno-9-33" name="__codelineno-9-33" href="#__codelineno-9-33"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>!<span class="w"> </span>-d<span class="w"> </span><span class="s2">"</span><span class="nv">$workdir</span><span class="s2">"</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
-</span><span id="__span-9-34"><a id="__codelineno-9-34" name="__codelineno-9-34" href="#__codelineno-9-34"></a><span class="w">        </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"No existeix la carpeta de destinació: </span><span class="nv">$workdir</span><span class="s2">"</span>
-</span><span id="__span-9-35"><a id="__codelineno-9-35" name="__codelineno-9-35" href="#__codelineno-9-35"></a><span class="w">        </span><span class="nv">result</span><span class="o">=</span><span class="m">1</span>
-</span><span id="__span-9-36"><a id="__codelineno-9-36" name="__codelineno-9-36" href="#__codelineno-9-36"></a><span class="w">        </span><span class="k">continue</span>
-</span><span id="__span-9-37"><a id="__codelineno-9-37" name="__codelineno-9-37" href="#__codelineno-9-37"></a><span class="w">    </span><span class="k">fi</span>
-</span><span id="__span-9-38"><a id="__codelineno-9-38" name="__codelineno-9-38" href="#__codelineno-9-38"></a>
-</span><span id="__span-9-39"><a id="__codelineno-9-39" name="__codelineno-9-39" href="#__codelineno-9-39"></a><span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Desplegant </span><span class="nv">$ref</span><span class="s2"> a </span><span class="nv">$env_name</span><span class="s2"> (</span><span class="nv">$workdir</span><span class="s2">)"</span>
-</span><span id="__span-9-40"><a id="__codelineno-9-40" name="__codelineno-9-40" href="#__codelineno-9-40"></a><span class="w">    </span><span class="c1"># Cada carpeta de publicació necessita el seu propi índex de Git.</span>
-</span><span id="__span-9-41"><a id="__codelineno-9-41" name="__codelineno-9-41" href="#__codelineno-9-41"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="nv">GIT_INDEX_FILE</span><span class="o">=</span><span class="s2">"</span><span class="nv">$GIT_DIR</span><span class="s2">/index-</span><span class="nv">$env_name</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
-</span><span id="__span-9-42"><a id="__codelineno-9-42" name="__codelineno-9-42" href="#__codelineno-9-42"></a><span class="w">        </span>git<span class="w"> </span>--git-dir<span class="o">=</span><span class="s2">"</span><span class="nv">$GIT_DIR</span><span class="s2">"</span><span class="w"> </span>--work-tree<span class="o">=</span><span class="s2">"</span><span class="nv">$workdir</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
-</span><span id="__span-9-43"><a id="__codelineno-9-43" name="__codelineno-9-43" href="#__codelineno-9-43"></a><span class="w">        </span>read-tree<span class="w"> </span>--reset<span class="w"> </span>-u<span class="w"> </span><span class="s2">"</span><span class="nv">$newrev</span><span class="s2">"</span>
-</span><span id="__span-9-44"><a id="__codelineno-9-44" name="__codelineno-9-44" href="#__codelineno-9-44"></a><span class="w">    </span><span class="k">then</span>
-</span><span id="__span-9-45"><a id="__codelineno-9-45" name="__codelineno-9-45" href="#__codelineno-9-45"></a><span class="w">        </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Desplegament completat a </span><span class="nv">$env_name</span><span class="s2">."</span>
-</span><span id="__span-9-46"><a id="__codelineno-9-46" name="__codelineno-9-46" href="#__codelineno-9-46"></a><span class="w">    </span><span class="k">else</span>
-</span><span id="__span-9-47"><a id="__codelineno-9-47" name="__codelineno-9-47" href="#__codelineno-9-47"></a><span class="w">        </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Error en desplegar </span><span class="nv">$ref</span><span class="s2"> a </span><span class="nv">$workdir</span><span class="s2">"</span>
-</span><span id="__span-9-48"><a id="__codelineno-9-48" name="__codelineno-9-48" href="#__codelineno-9-48"></a><span class="w">        </span><span class="nv">result</span><span class="o">=</span><span class="m">1</span>
-</span><span id="__span-9-49"><a id="__codelineno-9-49" name="__codelineno-9-49" href="#__codelineno-9-49"></a><span class="w">    </span><span class="k">fi</span>
-</span><span id="__span-9-50"><a id="__codelineno-9-50" name="__codelineno-9-50" href="#__codelineno-9-50"></a><span class="k">done</span>
-</span><span id="__span-9-51"><a id="__codelineno-9-51" name="__codelineno-9-51" href="#__codelineno-9-51"></a>
-</span><span id="__span-9-52"><a id="__codelineno-9-52" name="__codelineno-9-52" href="#__codelineno-9-52"></a><span class="nb">exit</span><span class="w"> </span><span class="s2">"</span><span class="nv">$result</span><span class="s2">"</span>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="ch">#!/bin/sh</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="c1"># Finalitza l'execució del script si una ordre falla,</span>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="c1"># excepte en contextos de control com les condicions dels if.</span>
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="nb">set</span><span class="w"> </span>-e
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>
+</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="c1"># Ruta del repositori bare que rep els canvis.</span>
+</span><span id="__span-11-8"><a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a><span class="nv">REPO</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/repositoris/p3.git"</span>
+</span><span id="__span-11-9"><a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a>
+</span><span id="__span-11-10"><a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a><span class="c1"># Ruta del directori públic on es desplegarà el projecte.</span>
+</span><span id="__span-11-11"><a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a><span class="nv">DEST</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/www/p3"</span>
+</span><span id="__span-11-12"><a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a>
+</span><span id="__span-11-13"><a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a><span class="c1"># post-receive rep per l'entrada estàndard una línia</span>
+</span><span id="__span-11-14"><a id="__codelineno-11-14" name="__codelineno-11-14" href="#__codelineno-11-14"></a><span class="c1"># per cada referència actualitzada pel push. Cada línia</span>
+</span><span id="__span-11-15"><a id="__codelineno-11-15" name="__codelineno-11-15" href="#__codelineno-11-15"></a><span class="c1"># conté oldrev, newrev i refname, separats per espais.</span>
+</span><span id="__span-11-16"><a id="__codelineno-11-16" name="__codelineno-11-16" href="#__codelineno-11-16"></a><span class="c1"># read assigna aquests tres camps a les variables; -r</span>
+</span><span id="__span-11-17"><a id="__codelineno-11-17" name="__codelineno-11-17" href="#__codelineno-11-17"></a><span class="c1"># evita que interpreti les barres inverses com escapes.</span>
+</span><span id="__span-11-18"><a id="__codelineno-11-18" name="__codelineno-11-18" href="#__codelineno-11-18"></a><span class="c1"># El while torna a executar read per processar cada línia</span>
+</span><span id="__span-11-19"><a id="__codelineno-11-19" name="__codelineno-11-19" href="#__codelineno-11-19"></a><span class="c1"># i s'acaba quan ja no queda més entrada per llegir.</span>
+</span><span id="__span-11-20"><a id="__codelineno-11-20" name="__codelineno-11-20" href="#__codelineno-11-20"></a><span class="k">while</span><span class="w"> </span><span class="nb">read</span><span class="w"> </span>-r<span class="w"> </span>oldrev<span class="w"> </span>newrev<span class="w"> </span>refname
+</span><span id="__span-11-21"><a id="__codelineno-11-21" name="__codelineno-11-21" href="#__codelineno-11-21"></a><span class="k">do</span>
+</span><span id="__span-11-22"><a id="__codelineno-11-22" name="__codelineno-11-22" href="#__codelineno-11-22"></a><span class="w">    </span><span class="c1"># Comprova si la referència actualitzada és la branca main.</span>
+</span><span id="__span-11-23"><a id="__codelineno-11-23" name="__codelineno-11-23" href="#__codelineno-11-23"></a><span class="w">    </span><span class="c1"># Només es desplegaran els canvis d'aquesta branca.</span>
+</span><span id="__span-11-24"><a id="__codelineno-11-24" name="__codelineno-11-24" href="#__codelineno-11-24"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$refname</span><span class="s2">"</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"refs/heads/main"</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+</span><span id="__span-11-25"><a id="__codelineno-11-25" name="__codelineno-11-25" href="#__codelineno-11-25"></a>
+</span><span id="__span-11-26"><a id="__codelineno-11-26" name="__codelineno-11-26" href="#__codelineno-11-26"></a><span class="w">        </span><span class="c1"># Comprova si la branca main existeix al repositori.</span>
+</span><span id="__span-11-27"><a id="__codelineno-11-27" name="__codelineno-11-27" href="#__codelineno-11-27"></a><span class="w">        </span><span class="c1"># --git-dir: indica la ubicació del repositori bare.</span>
+</span><span id="__span-11-28"><a id="__codelineno-11-28" name="__codelineno-11-28" href="#__codelineno-11-28"></a><span class="w">        </span><span class="c1"># show-ref: consulta les referències del repositori.</span>
+</span><span id="__span-11-29"><a id="__codelineno-11-29" name="__codelineno-11-29" href="#__codelineno-11-29"></a><span class="w">        </span><span class="c1"># --verify: exigeix una coincidència exacta.</span>
+</span><span id="__span-11-30"><a id="__codelineno-11-30" name="__codelineno-11-30" href="#__codelineno-11-30"></a><span class="w">        </span><span class="c1"># --quiet: evita mostrar informació per pantalla.</span>
+</span><span id="__span-11-31"><a id="__codelineno-11-31" name="__codelineno-11-31" href="#__codelineno-11-31"></a><span class="w">        </span><span class="c1"># !: nega el resultat de l'ordre.</span>
+</span><span id="__span-11-32"><a id="__codelineno-11-32" name="__codelineno-11-32" href="#__codelineno-11-32"></a><span class="w">        </span><span class="k">if</span><span class="w"> </span>!<span class="w"> </span>git<span class="w"> </span>--git-dir<span class="o">=</span><span class="s2">"</span><span class="nv">$REPO</span><span class="s2">"</span><span class="w"> </span>show-ref<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-11-33"><a id="__codelineno-11-33" name="__codelineno-11-33" href="#__codelineno-11-33"></a><span class="w">            </span>--verify<span class="w"> </span>--quiet<span class="w"> </span>refs/heads/main<span class="p">;</span><span class="w"> </span><span class="k">then</span>
+</span><span id="__span-11-34"><a id="__codelineno-11-34" name="__codelineno-11-34" href="#__codelineno-11-34"></a>
+</span><span id="__span-11-35"><a id="__codelineno-11-35" name="__codelineno-11-35" href="#__codelineno-11-35"></a><span class="w">            </span><span class="c1"># Si la branca main no existeix, per exemple perquè</span>
+</span><span id="__span-11-36"><a id="__codelineno-11-36" name="__codelineno-11-36" href="#__codelineno-11-36"></a><span class="w">            </span><span class="c1"># s'ha eliminat, passa a la següent iteració.</span>
+</span><span id="__span-11-37"><a id="__codelineno-11-37" name="__codelineno-11-37" href="#__codelineno-11-37"></a><span class="w">            </span><span class="k">continue</span>
+</span><span id="__span-11-38"><a id="__codelineno-11-38" name="__codelineno-11-38" href="#__codelineno-11-38"></a><span class="w">        </span><span class="k">fi</span>
+</span><span id="__span-11-39"><a id="__codelineno-11-39" name="__codelineno-11-39" href="#__codelineno-11-39"></a>
+</span><span id="__span-11-40"><a id="__codelineno-11-40" name="__codelineno-11-40" href="#__codelineno-11-40"></a><span class="w">        </span><span class="c1"># Crea el directori de destinació si no existeix.</span>
+</span><span id="__span-11-41"><a id="__codelineno-11-41" name="__codelineno-11-41" href="#__codelineno-11-41"></a><span class="w">        </span><span class="c1"># -p: crea els directoris intermedis necessaris</span>
+</span><span id="__span-11-42"><a id="__codelineno-11-42" name="__codelineno-11-42" href="#__codelineno-11-42"></a><span class="w">        </span><span class="c1"># i no genera un error si el directori ja existeix.</span>
+</span><span id="__span-11-43"><a id="__codelineno-11-43" name="__codelineno-11-43" href="#__codelineno-11-43"></a><span class="w">        </span>mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">"</span><span class="nv">$DEST</span><span class="s2">"</span>
+</span><span id="__span-11-44"><a id="__codelineno-11-44" name="__codelineno-11-44" href="#__codelineno-11-44"></a>
+</span><span id="__span-11-45"><a id="__codelineno-11-45" name="__codelineno-11-45" href="#__codelineno-11-45"></a><span class="w">        </span><span class="c1"># Desplega els fitxers de la branca main.</span>
+</span><span id="__span-11-46"><a id="__codelineno-11-46" name="__codelineno-11-46" href="#__codelineno-11-46"></a><span class="w">        </span><span class="c1"># --git-dir: indica on es troba el repositori bare.</span>
+</span><span id="__span-11-47"><a id="__codelineno-11-47" name="__codelineno-11-47" href="#__codelineno-11-47"></a><span class="w">        </span><span class="c1"># --work-tree: estableix el directori de treball extern.</span>
+</span><span id="__span-11-48"><a id="__codelineno-11-48" name="__codelineno-11-48" href="#__codelineno-11-48"></a><span class="w">        </span><span class="c1"># read-tree: carrega l'arbre de fitxers a l'índex.</span>
+</span><span id="__span-11-49"><a id="__codelineno-11-49" name="__codelineno-11-49" href="#__codelineno-11-49"></a><span class="w">        </span><span class="c1"># --reset: reinicialitza l'índex segons l'arbre indicat.</span>
+</span><span id="__span-11-50"><a id="__codelineno-11-50" name="__codelineno-11-50" href="#__codelineno-11-50"></a><span class="w">        </span><span class="c1"># -u: actualitza també els fitxers del directori de treball.</span>
+</span><span id="__span-11-51"><a id="__codelineno-11-51" name="__codelineno-11-51" href="#__codelineno-11-51"></a><span class="w">        </span><span class="c1"># main: branca que es vol desplegar.</span>
+</span><span id="__span-11-52"><a id="__codelineno-11-52" name="__codelineno-11-52" href="#__codelineno-11-52"></a><span class="w">        </span>git<span class="w"> </span>--git-dir<span class="o">=</span><span class="s2">"</span><span class="nv">$REPO</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-11-53"><a id="__codelineno-11-53" name="__codelineno-11-53" href="#__codelineno-11-53"></a><span class="w">            </span>--work-tree<span class="o">=</span><span class="s2">"</span><span class="nv">$DEST</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-11-54"><a id="__codelineno-11-54" name="__codelineno-11-54" href="#__codelineno-11-54"></a><span class="w">            </span>read-tree<span class="w"> </span>--reset<span class="w"> </span>-u<span class="w"> </span>main
+</span><span id="__span-11-55"><a id="__codelineno-11-55" name="__codelineno-11-55" href="#__codelineno-11-55"></a>
+</span><span id="__span-11-56"><a id="__codelineno-11-56" name="__codelineno-11-56" href="#__codelineno-11-56"></a><span class="w">        </span><span class="c1"># Mostra un missatge de confirmació del desplegament.</span>
+</span><span id="__span-11-57"><a id="__codelineno-11-57" name="__codelineno-11-57" href="#__codelineno-11-57"></a><span class="w">        </span><span class="c1"># Aquest missatge també és visible al client</span>
+</span><span id="__span-11-58"><a id="__codelineno-11-58" name="__codelineno-11-58" href="#__codelineno-11-58"></a><span class="w">        </span><span class="c1"># que ha executat el git push.</span>
+</span><span id="__span-11-59"><a id="__codelineno-11-59" name="__codelineno-11-59" href="#__codelineno-11-59"></a><span class="w">        </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Desplegament completat a </span><span class="nv">$DEST</span><span class="s2">"</span>
+</span><span id="__span-11-60"><a id="__codelineno-11-60" name="__codelineno-11-60" href="#__codelineno-11-60"></a>
+</span><span id="__span-11-61"><a id="__codelineno-11-61" name="__codelineno-11-61" href="#__codelineno-11-61"></a><span class="w">    </span><span class="c1"># Finalitza la condició que comprova la branca.</span>
+</span><span id="__span-11-62"><a id="__codelineno-11-62" name="__codelineno-11-62" href="#__codelineno-11-62"></a><span class="w">    </span><span class="k">fi</span>
+</span><span id="__span-11-63"><a id="__codelineno-11-63" name="__codelineno-11-63" href="#__codelineno-11-63"></a>
+</span><span id="__span-11-64"><a id="__codelineno-11-64" name="__codelineno-11-64" href="#__codelineno-11-64"></a><span class="c1"># Finalitza el bucle que processa les referències actualitzades.</span>
+</span><span id="__span-11-65"><a id="__codelineno-11-65" name="__codelineno-11-65" href="#__codelineno-11-65"></a><span class="k">done</span>
 </span></code></pre></div>
 <p>Desa’l i assegura’t que conserva el permís d’execució:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>chmod<span class="w"> </span><span class="m">700</span><span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/repositoris/projecte.git/hooks/post-receive"</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>chmod<span class="w"> </span>+x<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/repositoris/projecte.git/hooks/post-receive"</span>
 </span></code></pre></div>
 <h3 id="llegim-el-script-per-parts">Llegim el script per parts</h3>
 <ol>
-<li><strong><code>while ... read</code></strong> llegeix totes les línies que Git envia al hook. Pot haver-hi més d’una referència en un mateix <code>push</code>, per això processem l’entrada en un bucle.</li>
-<li><strong><code>newrev</code> a zeros</strong> indica que s’ha eliminat una referència. No té sentit desplegar un commit nou en aquest cas.</li>
-<li><strong><code>case "$ref"</code></strong> compara el nom complet de la referència. Així només publiquem <code>main</code> i <code>develop</code>; una branca com <code>feature/nova-pantalla</code> no s’envia per error a producció.</li>
-<li><strong><code>workdir</code></strong> tria la carpeta de destinació i <strong><code>env_name</code></strong> serveix per mostrar missatges comprensibles.</li>
-<li><strong><code>read-tree --reset -u "$newrev"</code></strong> actualitza els fitxers de la carpeta amb el commit rebut, sense canviar la branca <code>HEAD</code> del repositori bare.</li>
-<li><strong><code>GIT_INDEX_FILE</code></strong> manté un índex separat per a producció i proves. Així, desplegar una branca a una carpeta no confon l’estat de l’altra carpeta.</li>
-<li><strong><code>result</code></strong> permet informar d’una errada al final del hook. Com que és un hook <code>post-receive</code>, l’errada <strong>no desfà el <code>push</code></strong>: Git ja ha actualitzat les referències al repositori bare.</li>
+<li><strong>L’entrada del hook i el <code>while</code>.</strong> Després d’acceptar un <code>push</code>, Git executa <code>post-receive</code> i li envia per l’entrada estàndard una línia per cada referència actualitzada. Una referència pot ser una branca o una etiqueta. Per exemple, si el <code>push</code> actualitza dues branques, el hook rep dues línies.</li>
 </ol>
-<p>El PDF d’origen detecta la branca separant el camp <code>ref</code> amb <code>cut -d/ -f3</code>. Aquí comparem el nom complet (<code>refs/heads/main</code>) amb <code>case</code>, que és més segur per a branques amb barres al nom i deixa explícites les branques autoritzades a publicar.</p>
+<p>A cada passada, <code>read -r oldrev newrev refname</code> llegeix una línia i reparteix els seus tres camps: el valor antic, el nou i el nom complet de la referència. El <code>while</code> és necessari perquè el hook processi totes les línies, no només la primera. Quan <code>read</code> arriba al final de l’entrada, retorna un codi que fa acabar el bucle. L’opció <code>-r</code> evita interpretar les barres inverses; com que Git separa els camps amb espais, <code>read</code> els assigna a les tres variables en aquest ordre.</p>
+<ol>
+<li><strong><code>oldrev</code>, <code>newrev</code> i <code>refname</code>.</strong> Git proporciona aquests tres valors per a cada actualització (branca). Aquest script només consulta <code>refname</code> per decidir què publicar. <code>oldrev</code> i <code>newrev</code> es llegeixen perquè formen part de cada línia, però aquí no s’utilitzen.</li>
+<li><strong>La condició sobre <code>refname</code>.</strong> El script continua només quan el nom és exactament <code>refs/heads/main</code>. Per tant, les actualitzacions d’altres branques o etiquetes no despleguen res.</li>
+<li><strong>La comprovació amb <code>show-ref</code>.</strong> Verifica que <code>main</code> encara existeix al repositori. Si no hi és, <code>continue</code> salta la resta d’aquesta passada i el <code>while</code> llegeix la referència següent.</li>
+<li><strong><code>mkdir -p</code>.</strong> Crea la carpeta de destinació i les carpetes intermèdies si cal; si ja existeixen, no ho considera un error.</li>
+<li><strong><code>read-tree --reset -u main</code>.</strong> Prepara l’índex a partir de <code>main</code> i, amb <code>-u</code>, actualitza també els fitxers de la carpeta indicada per <code>--work-tree</code>. Aquesta ordre no canvia la branca <code>HEAD</code> del repositori bare.</li>
+<li><strong><code>set -e</code> i el missatge final.</strong> <code>set -e</code> fa que el script acabi si falla una ordre que no s’està comprovant expressament en una condició. Si el desplegament s’executa correctament, <code>echo</code> mostra un missatge que el client pot veure en la sortida del <code>git push</code>. Una errada del hook <code>post-receive</code> no desfà el <code>push</code>: les referències del repositori ja s’han actualitzat.</li>
+</ol>
+<p>El nom complet <code>refs/heads/main</code> identifica exactament la branca <code>main</code>. Comparar-lo sencer evita confondre-la amb altres referències que puguin acabar amb el mateix nom.</p>
 <div class="admonition warning">
 <p class="admonition-title">Protegeix les carpetes de publicació</p>
 <p><code>read-tree --reset -u</code> pot sobreescriure fitxers seguits per Git a la carpeta de destinació. Utilitza directoris dedicats al desplegament; no hi guardis pujades dels usuaris, fitxers de configuració locals ni dades que no es puguin regenerar. El hook també s’executa amb els permisos de l’usuari que ha rebut el <code>push</code>: no li donis permisos d’escriptura més amplis dels necessaris.</p>
 </div>
 <h2 id="7-fer-una-publicacio-i-comprovar-la">7. Fer una publicació i comprovar-la</h2>
 <p>Envia la branca que vols publicar:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>git<span class="w"> </span>push<span class="w"> </span>web<span class="w"> </span>main
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>git<span class="w"> </span>push<span class="w"> </span>web<span class="w"> </span>main
 </span></code></pre></div>
 <p>Per desplegar a proves, envia <code>develop</code>:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>git<span class="w"> </span>push<span class="w"> </span>web<span class="w"> </span>develop
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>git<span class="w"> </span>push<span class="w"> </span>web<span class="w"> </span>develop
 </span></code></pre></div>
-<p>En la sortida de <code>git push</code>, busca els missatges del remot, com ara <code>Desplegant refs/heads/main a producció</code>. Després comprova la web al navegador. Si el hook no deixa missatges, revisa que el fitxer es digui exactament <code>post-receive</code>, sigui executable, i que les rutes siguin correctes.</p>
+<p>En la sortida de <code>git push</code>, busca els missatges del remot, com ara <code>Desplegament completat a</code>. Després comprova la web al navegador. Si el hook no deixa missatges, revisa que el fitxer es digui exactament <code>post-receive</code>, sigui executable, i que les rutes siguin correctes.</p>
 <h3 id="que-ha-passat-en-cada-pas">Què ha passat en cada pas?</h3>
 <ol>
 <li>El client Git ha enviat objectes i referències per SSH.</li>
@@ -2910,13 +2921,6 @@ Git rep i desa les versions; el hook executa un script després de rebre un <cod
 <li><strong>HTTPS:</strong> activa el certificat del domini amb les opcions que ofereixi el panell actual de l’allotjament i comprova que el domini resol al servidor.</li>
 </ul>
 <p>La disponibilitat de SSH, Git, Composer, enllaços simbòlics i altres funcions depèn del servei contractat. Consulta el panell i la documentació vigent del proveïdor abans de planificar el desplegament.</p>
-<h2 id="10-quan-es-adequat-aquest-metode">10. Quan és adequat aquest mètode?</h2>
-<p>Un hook <code>post-receive</code> pot ser una solució didàctica i pràctica per a projectes petits amb un flux de publicació senzill. Permet automatitzar una acció després del <code>push</code>, però no substitueix un procés complet d’integració i desplegament continus.</p>
-<p>Per a projectes importants, cal afegir controls com proves automatitzades, còpies de seguretat, registre de desplegaments i una manera clara de tornar a la versió anterior. També convé evitar que diverses publicacions simultànies modifiquin la mateixa carpeta.</p>
-<blockquote>
-<p><strong>Resum</strong>
-<code>git push</code> porta els commits al repositori bare. <code>post-receive</code> interpreta les referències rebudes i actualitza la carpeta adequada. Apache serveix després aquests fitxers.</p>
-</blockquote>
 
 
 
