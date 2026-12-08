@@ -11,7 +11,7 @@ Les comandes i rutes són exemples pedagògics. Cal substituir l’usuari, el se
 
 En una publicació manual, una persona copia fitxers al servidor. Amb aquest mètode, envia els commits a un repositori remot i un script actualitza la carpeta publicada.
 
-![Flux de publicació amb Git Hooks: el push arriba a un repositori bare i el hook publica la branca a l'entorn corresponent](images/git_hooks_publicacio.svg)
+![Flux de publicació amb Git Hooks: el push arriba a un repositori bare i el hook publica la branca a l'entorn corresponent](images/hooks/git_hooks_publicacio.svg)
 
 Hi intervenen quatre peces:
 
@@ -43,7 +43,7 @@ Un repositori **bare** es crea amb `git init --bare`. No té una còpia dels fit
 
 La terminació `.git` és una convenció útil per reconèixer el repositori remot. Desa el camí complet que has creat; el necessitaràs per configurar el remot local.
 
-## 3. Connectar-hi el projecte local
+## 3. Connectar-hi el projecte local (Terminal de Visual Studio Code)
 
 Des de la carpeta del projecte, afegeix un remot, segurament ja tens l'origin que connecta amb Github, ara n'has de fer un altre. La forma general és `usuari@servidor:ruta`:
 
@@ -51,8 +51,8 @@ Des de la carpeta del projecte, afegeix un remot, segurament ja tens l'origin qu
 git remote add web usuari@servidor:/ruta/completa/repositoris/projecte.git
 git remote -v
 ```
-
-El nom `web` és un àlies que triem nosaltres; també podria ser `dinahosting`, `servidor` o un altre nom. La ruta ha de correspondre al repositori bare del servidor. Pots consultar-la amb `pwd` mentre hi estàs connectat.
+!!! warning "Ruta completa"
+    La ruta ha de permetre arribar al directori amb l'usuari de ssh. Un exemple seria `dawcendrassos@dawcendrassos.cat:~/repositoris/p3.git` Perquè la ruta comença a la carpeta de l'usuari, si es poses `dawcendrassos@dawcendrassos.cat:/repositoris/p3.git` voldia dir que la carpeta repositoris es troba a l'arrel del linux i no és veritat
 
 Si el projecte ja té commits i la branca principal es diu `main`, envia-la així:
 
@@ -79,7 +79,8 @@ Entra al directori dels hooks:
 ```bash
 cd "$HOME/repositoris/projecte.git/hooks"
 ls -l
-```
+```![Ruta del fitxer hooks al servidor](ruta_hooks.png)
+
 
 El hook que crearem s’ha d’anomenar exactament `post-receive`, sense `.sample`, i ha de tenir permís d’execució. El permís `700` permet que l’usuari propietari el llegeixi, l’editi i l’executi.
 
@@ -103,9 +104,11 @@ En una primera demostració podem fer que cada `push` desplegui `main` a la carp
 ```sh
 #!/bin/sh
 
-git --git-dir="$HOME/repositoris/projecte.git" \
-    --work-tree="$HOME/www" \
+git -c core.bare=false \
+    --git-dir="$HOME/repositoris/p3.git" \
+    --work-tree="$HOME/p3dev" \
     read-tree --reset -u main
+
 ```
 
 Cal adaptar les dues rutes. `--git-dir` indica on hi ha el repositori bare, i `--work-tree` on volem materialitzar els fitxers. `read-tree --reset -u main` prepara l’índex amb el contingut de `main` i actualitza la carpeta de treball. No canvia la branca `HEAD` del repositori bare.
@@ -113,10 +116,25 @@ Cal adaptar les dues rutes. `--git-dir` indica on hi ha el repositori bare, i `-
 Desa el contingut al fitxer `post-receive` i comprova que sigui executable:
 
 ```bash
+ls "$HOME/repositoris/projecte.git/hooks/post-receive*"
+```
+Si l'usuari que es connecta per ssh no té permisos total se li han de donar.
+```bash
 chmod 700 "$HOME/repositoris/projecte.git/hooks/post-receive"
 ```
 
 **Límit d’aquesta primera versió:** desplega `main` després de qualsevol `push`, fins i tot si el que s’ha enviat és una altra branca. Per això, no és adequada quan volem separar producció i proves. La següent versió identifica les branques rebudes.
+
+Comprova si s'script funciona
+```bash
+bash "$HOME/repositoris/p3.git/hooks/post-receive"
+```
+
+Fes el desplegament amb el push (push al remot)
+
+```bash
+push web main
+```
 
 ## 6. Triar l’entorn segons la branca
 
@@ -139,75 +157,91 @@ Ara substitueix el contingut de `post-receive` per aquest script:
 ```sh
 #!/bin/sh
 
-GIT_DIR="$HOME/repositoris/projecte.git"
-PROD_DIR="$HOME/www"
-STAGING_DIR="$HOME/staging"
-ZERO=0000000000000000000000000000000000000000
-result=0
+# Finalitza l'execució del script si una ordre falla,
+# excepte en contextos de control com les condicions dels if.
+set -e
 
-while IFS=' ' read -r oldrev newrev ref
+# Ruta del repositori bare que rep els canvis.
+REPO="$HOME/repositoris/p3.git"
+
+# Ruta del directori públic on es desplegarà el projecte.
+DEST="$HOME/www/p3"
+
+# post-receive rep per l'entrada estàndard una línia
+# per cada referència actualitzada pel push. Cada línia
+# conté oldrev, newrev i refname, separats per espais.
+# read assigna aquests tres camps a les variables; -r
+# evita que interpreti les barres inverses com escapes.
+# El while torna a executar read per processar cada línia
+# i s'acaba quan ja no queda més entrada per llegir.
+while read -r oldrev newrev refname
 do
-    # Una referència eliminada té el commit nou format per zeros.
-    if [ "$newrev" = "$ZERO" ]; then
-        echo "Referència eliminada ($ref); no es desplega."
-        continue
-    fi
+    # Comprova si la referència actualitzada és la branca main.
+    # Només es desplegaran els canvis d'aquesta branca.
+    if [ "$refname" = "refs/heads/main" ]; then
 
-    # Acceptem només les dues branques que tenen un entorn assignat.
-    case "$ref" in
-        refs/heads/main)
-            workdir="$PROD_DIR"
-            env_name="producció"
-            ;;
-        refs/heads/develop)
-            workdir="$STAGING_DIR"
-            env_name="proves"
-            ;;
-        *)
-            echo "No es desplega $ref."
+        # Comprova si la branca main existeix al repositori.
+        # --git-dir: indica la ubicació del repositori bare.
+        # show-ref: consulta les referències del repositori.
+        # --verify: exigeix una coincidència exacta.
+        # --quiet: evita mostrar informació per pantalla.
+        # !: nega el resultat de l'ordre.
+        if ! git --git-dir="$REPO" show-ref \
+            --verify --quiet refs/heads/main; then
+
+            # Si la branca main no existeix, per exemple perquè
+            # s'ha eliminat, passa a la següent iteració.
             continue
-            ;;
-    esac
+        fi
 
-    if [ ! -d "$workdir" ]; then
-        echo "No existeix la carpeta de destinació: $workdir"
-        result=1
-        continue
+        # Crea el directori de destinació si no existeix.
+        # -p: crea els directoris intermedis necessaris
+        # i no genera un error si el directori ja existeix.
+        mkdir -p "$DEST"
+
+        # Desplega els fitxers de la branca main.
+        # --git-dir: indica on es troba el repositori bare.
+        # --work-tree: estableix el directori de treball extern.
+        # read-tree: carrega l'arbre de fitxers a l'índex.
+        # --reset: reinicialitza l'índex segons l'arbre indicat.
+        # -u: actualitza també els fitxers del directori de treball.
+        # main: branca que es vol desplegar.
+        git --git-dir="$REPO" \
+            --work-tree="$DEST" \
+            read-tree --reset -u main
+
+        # Mostra un missatge de confirmació del desplegament.
+        # Aquest missatge també és visible al client
+        # que ha executat el git push.
+        echo "Desplegament completat a $DEST"
+
+    # Finalitza la condició que comprova la branca.
     fi
 
-    echo "Desplegant $ref a $env_name ($workdir)"
-    # Cada carpeta de publicació necessita el seu propi índex de Git.
-    if GIT_INDEX_FILE="$GIT_DIR/index-$env_name" \
-        git --git-dir="$GIT_DIR" --work-tree="$workdir" \
-        read-tree --reset -u "$newrev"
-    then
-        echo "Desplegament completat a $env_name."
-    else
-        echo "Error en desplegar $ref a $workdir"
-        result=1
-    fi
+# Finalitza el bucle que processa les referències actualitzades.
 done
-
-exit "$result"
 ```
 
 Desa’l i assegura’t que conserva el permís d’execució:
 
 ```bash
-chmod 700 "$HOME/repositoris/projecte.git/hooks/post-receive"
+chmod +x "$HOME/repositoris/projecte.git/hooks/post-receive"
 ```
 
 ### Llegim el script per parts
 
-1. **`while ... read`** llegeix totes les línies que Git envia al hook. Pot haver-hi més d’una referència en un mateix `push`, per això processem l’entrada en un bucle.
-2. **`newrev` a zeros** indica que s’ha eliminat una referència. No té sentit desplegar un commit nou en aquest cas.
-3. **`case "$ref"`** compara el nom complet de la referència. Així només publiquem `main` i `develop`; una branca com `feature/nova-pantalla` no s’envia per error a producció.
-4. **`workdir`** tria la carpeta de destinació i **`env_name`** serveix per mostrar missatges comprensibles.
-5. **`read-tree --reset -u "$newrev"`** actualitza els fitxers de la carpeta amb el commit rebut, sense canviar la branca `HEAD` del repositori bare.
-6. **`GIT_INDEX_FILE`** manté un índex separat per a producció i proves. Així, desplegar una branca a una carpeta no confon l’estat de l’altra carpeta.
-7. **`result`** permet informar d’una errada al final del hook. Com que és un hook `post-receive`, l’errada **no desfà el `push`**: Git ja ha actualitzat les referències al repositori bare.
+1. **L’entrada del hook i el `while`.** Després d’acceptar un `push`, Git executa `post-receive` i li envia per l’entrada estàndard una línia per cada referència actualitzada. Una referència pot ser una branca o una etiqueta. Per exemple, si el `push` actualitza dues branques, el hook rep dues línies.
 
-El PDF d’origen detecta la branca separant el camp `ref` amb `cut -d/ -f3`. Aquí comparem el nom complet (`refs/heads/main`) amb `case`, que és més segur per a branques amb barres al nom i deixa explícites les branques autoritzades a publicar.
+   A cada passada, `read -r oldrev newrev refname` llegeix una línia i reparteix els seus tres camps: el valor antic, el nou i el nom complet de la referència. El `while` és necessari perquè el hook processi totes les línies, no només la primera. Quan `read` arriba al final de l’entrada, retorna un codi que fa acabar el bucle. L’opció `-r` evita interpretar les barres inverses; com que Git separa els camps amb espais, `read` els assigna a les tres variables en aquest ordre.
+
+2. **`oldrev`, `newrev` i `refname`.** Git proporciona aquests tres valors per a cada actualització (branca). Aquest script només consulta `refname` per decidir què publicar. `oldrev` i `newrev` es llegeixen perquè formen part de cada línia, però aquí no s’utilitzen.
+3. **La condició sobre `refname`.** El script continua només quan el nom és exactament `refs/heads/main`. Per tant, les actualitzacions d’altres branques o etiquetes no despleguen res.
+4. **La comprovació amb `show-ref`.** Verifica que `main` encara existeix al repositori. Si no hi és, `continue` salta la resta d’aquesta passada i el `while` llegeix la referència següent.
+5. **`mkdir -p`.** Crea la carpeta de destinació i les carpetes intermèdies si cal; si ja existeixen, no ho considera un error.
+6. **`read-tree --reset -u main`.** Prepara l’índex a partir de `main` i, amb `-u`, actualitza també els fitxers de la carpeta indicada per `--work-tree`. Aquesta ordre no canvia la branca `HEAD` del repositori bare.
+7. **`set -e` i el missatge final.** `set -e` fa que el script acabi si falla una ordre que no s’està comprovant expressament en una condició. Si el desplegament s’executa correctament, `echo` mostra un missatge que el client pot veure en la sortida del `git push`. Una errada del hook `post-receive` no desfà el `push`: les referències del repositori ja s’han actualitzat.
+
+El nom complet `refs/heads/main` identifica exactament la branca `main`. Comparar-lo sencer evita confondre-la amb altres referències que puguin acabar amb el mateix nom.
 
 !!! warning "Protegeix les carpetes de publicació"
     `read-tree --reset -u` pot sobreescriure fitxers seguits per Git a la carpeta de destinació. Utilitza directoris dedicats al desplegament; no hi guardis pujades dels usuaris, fitxers de configuració locals ni dades que no es puguin regenerar. El hook també s’executa amb els permisos de l’usuari que ha rebut el `push`: no li donis permisos d’escriptura més amplis dels necessaris.
@@ -226,7 +260,7 @@ Per desplegar a proves, envia `develop`:
 git push web develop
 ```
 
-En la sortida de `git push`, busca els missatges del remot, com ara `Desplegant refs/heads/main a producció`. Després comprova la web al navegador. Si el hook no deixa missatges, revisa que el fitxer es digui exactament `post-receive`, sigui executable, i que les rutes siguin correctes.
+En la sortida de `git push`, busca els missatges del remot, com ara `Desplegament completat a`. Després comprova la web al navegador. Si el hook no deixa missatges, revisa que el fitxer es digui exactament `post-receive`, sigui executable, i que les rutes siguin correctes.
 
 ### Què ha passat en cada pas?
 
@@ -262,11 +296,6 @@ Les notes de Dinahosting inclouen altres tasques que depenen del pla d’allotja
 
 La disponibilitat de SSH, Git, Composer, enllaços simbòlics i altres funcions depèn del servei contractat. Consulta el panell i la documentació vigent del proveïdor abans de planificar el desplegament.
 
-## 10. Quan és adequat aquest mètode?
 
-Un hook `post-receive` pot ser una solució didàctica i pràctica per a projectes petits amb un flux de publicació senzill. Permet automatitzar una acció després del `push`, però no substitueix un procés complet d’integració i desplegament continus.
 
-Per a projectes importants, cal afegir controls com proves automatitzades, còpies de seguretat, registre de desplegaments i una manera clara de tornar a la versió anterior. També convé evitar que diverses publicacions simultànies modifiquin la mateixa carpeta.
 
-> **Resum**
-> `git push` porta els commits al repositori bare. `post-receive` interpreta les referències rebudes i actualitza la carpeta adequada. Apache serveix després aquests fitxers.

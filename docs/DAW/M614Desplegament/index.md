@@ -27,6 +27,7 @@ Aquesta secció treballa el desplegament amb una idea central: entendre el proc�
 - [Publicar amb Git Hooks](8_Git_Hooks_Publicacio.md)
 - [Bloc 6. DNS i dominis](6_DNS.md)
 - [Bloc 7. Docker: empaquetar i desplegar una aplicació](7_Docker.md)
+- [Bloc 9. Desplegar una aplicació amb Composer i Vite](9_Composer_i_Vite.md)
 
 ## AWS
 
