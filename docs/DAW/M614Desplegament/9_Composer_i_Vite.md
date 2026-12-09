@@ -4,7 +4,7 @@ Moltes aplicacions web combinen codi PHP amb recursos del navegador: JavaScript,
 
 ## 1. Composer: dependències de PHP
 
-El manual de [Dinahosting sobre la instal·lació de Composer](https://dinahosting.com/ayuda/que-es-ya-como-instalo-composer-en-mi-hosting/) descriu també un àlies opcional per no escriure tota l’ordre. La ruta de PHP i la ubicació de `composer.phar` depenen del compte; no copiïs l’exemple de l’àlies sense adaptar-les. Desa el fitxer fora del directori públic i no exposis `composer.phar` a través del web.
+El manual de [Dinahosting sobre la instal·lació de Composer](https://dinahosting.com/ayuda/que-es-y-como-instalo-composer-en-mi-hosting/) descriu també un àlies opcional per no escriure tota l’ordre. La ruta de PHP i la ubicació de `composer.phar` depenen del compte; no copiïs l’exemple de l’àlies sense adaptar-les. Desa el fitxer fora del directori públic i no exposis `composer.phar` a través del web.
 
 Adapta la ruta de `composer.phar` a la ubicació real. Utilitza `composer install` i conserva `composer.lock`: així s’instal·len les versions fixades pel projecte. `--no-dev` omet dependències de desenvolupament en producció. Abans, comprova que la versió de PHP i les extensions disponibles al hosting compleixin els requisits del projecte. No executis `composer update` en el servidor de producció perquè pot canviar les versions resoltes.
 
