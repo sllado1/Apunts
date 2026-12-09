@@ -23,6 +23,7 @@ Aquesta secció treballa el desplegament amb una idea central: entendre el proc�
 - [Bloc 2. SSH i rsync: connectar-se i desplegar una aplicació](2_SSH_i_rsync.md)
 - [Bloc 3. Permisos en Linux aplicats al desplegament](3_Permisos_Linux_Desplegament.md)
 - [Bloc 4. Apache mínim: servir una aplicació web](4_Apache_minim.md)
+- [Bloc 10. Muntar un servidor LAMP a Ubuntu i activar HTTPS](10_LAMP_Ubuntu_LetsEncrypt.md)
 - [Bloc 5. Diagnòstic i resolució d'errors en un desplegament web](5_Diagnostic_i_Resolucio.md)
 - [Publicar amb Git Hooks](8_Git_Hooks_Publicacio.md)
 - [Bloc 6. DNS i dominis](6_DNS.md)
