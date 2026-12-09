@@ -28,9 +28,12 @@ nav:
           - Bloc 2. SSH i rsync: DAW/M614Desplegament/2_SSH_i_rsync.md
           - Bloc 3. Permisos Linux: DAW/M614Desplegament/3_Permisos_Linux_Desplegament.md
           - Bloc 4. Apache minim: DAW/M614Desplegament/4_Apache_minim.md
-          - "Bloc 10. LAMP a Ubuntu i HTTPS amb Let's Encrypt": DAW/M614Desplegament/10_LAMP_Ubuntu_LetsEncrypt.md
           - Bloc 5. Diagnostic i resolucio: DAW/M614Desplegament/5_Diagnostic_i_Resolucio.md
+          - "Bloc 6. DNS i dominis": DAW/M614Desplegament/6_DNS.md
+          - "Bloc 7. Docker": DAW/M614Desplegament/7_Docker.md
           - "Bloc 8. Publicar amb Git Hooks": DAW/M614Desplegament/8_Git_Hooks_Publicacio.md
+          - "Bloc 9. Composer i Vite": DAW/M614Desplegament/9_Composer_i_Vite.md
+          - "Bloc 10. LAMP a Ubuntu i HTTPS amb Let's Encrypt": DAW/M614Desplegament/10_LAMP_Ubuntu_LetsEncrypt.md
           - "Bloc 1. AWS: principis bàsics": DAW/M614Desplegament/1_AWS_Principis_Basics.md
           - "Bloc 2. Comencem amb AWS Academy": DAW/M614Desplegament/2_AWS_Academy.md
           - "Bloc 6. DNS i dominis": DAW/M614Desplegament/6_DNS.md
