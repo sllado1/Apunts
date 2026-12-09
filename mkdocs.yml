@@ -30,7 +30,7 @@ nav:
           - Bloc 4. Apache minim: DAW/M614Desplegament/4_Apache_minim.md
           - "Bloc 10. LAMP a Ubuntu i HTTPS amb Let's Encrypt": DAW/M614Desplegament/10_LAMP_Ubuntu_LetsEncrypt.md
           - Bloc 5. Diagnostic i resolucio: DAW/M614Desplegament/5_Diagnostic_i_Resolucio.md
-          - Publicar amb Git Hooks: DAW/M614Desplegament/8_Git_Hooks_Publicacio.md
+          - "Bloc 8. Publicar amb Git Hooks": DAW/M614Desplegament/8_Git_Hooks_Publicacio.md
           - "Bloc 1. AWS: principis bàsics": DAW/M614Desplegament/1_AWS_Principis_Basics.md
           - "Bloc 2. Comencem amb AWS Academy": DAW/M614Desplegament/2_AWS_Academy.md
           - "Bloc 6. DNS i dominis": DAW/M614Desplegament/6_DNS.md
@@ -62,6 +62,7 @@ nav:
           - Bloc 3. Pla de desenvolupament: DAW/MOPT3-EnginyeriaDesenvolupamentInteligent/3_Pla_de_desenvolupament.md
           - Bloc 4. Bones practiques de programacio: DAW/MOPT3-EnginyeriaDesenvolupamentInteligent/4_Bones_practiques_de_programacio.md
           - Bloc 5. Debug: DAW/MOPT3-EnginyeriaDesenvolupamentInteligent/5_Debug.md
+          - "Bloc 6. Clean code": DAW/MOPT3-EnginyeriaDesenvolupamentInteligent/6_Clean_Code.md
 theme:
   name: material
   logo: assets/images/logo.png

@@ -25,7 +25,7 @@ Aquesta secció treballa el desplegament amb una idea central: entendre el proc�
 - [Bloc 4. Apache mínim: servir una aplicació web](4_Apache_minim.md)
 - [Bloc 10. Muntar un servidor LAMP a Ubuntu i activar HTTPS](10_LAMP_Ubuntu_LetsEncrypt.md)
 - [Bloc 5. Diagnòstic i resolució d'errors en un desplegament web](5_Diagnostic_i_Resolucio.md)
-- [Publicar amb Git Hooks](8_Git_Hooks_Publicacio.md)
+- [Bloc 8. Publicar amb Git Hooks](8_Git_Hooks_Publicacio.md)
 - [Bloc 6. DNS i dominis](6_DNS.md)
 - [Bloc 7. Docker: empaquetar i desplegar una aplicació](7_Docker.md)
 - [Bloc 9. Desplegar una aplicació amb Composer i Vite](9_Composer_i_Vite.md)

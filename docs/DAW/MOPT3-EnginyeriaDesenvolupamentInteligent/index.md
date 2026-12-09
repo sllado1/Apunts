@@ -26,3 +26,4 @@ Aquesta portada s'ha creat com a punt d'inici del mòdul MOPT3. Els blocs i unit
 - [Bloc 3. Pla de desenvolupament](3_Pla_de_desenvolupament.md)
 - [Bloc 4. Bones pràctiques de programació](4_Bones_practiques_de_programacio.md)
 - [Bloc 5. Debug](5_Debug.md)
+- [Bloc 6. Clean code: escriure codi fàcil de llegir i mantenir](6_Clean_Code.md)
