@@ -6,12 +6,16 @@ nav:
       - Visió general: SMX/index.md
       - M222 Sistemes operatius monolloc:
           - Presentació del mòdul: SMX/M222SO/index.md
-          - Bloc 1. Informació i dades: SMX/M222SO/1_Informacio_i_dades.md
-          - Bloc 2. Sistemes de numeració i conversions: SMX/M222SO/2_Sistemes_de_numeracio.md
-          - Bloc 3. Operacions en binari: SMX/M222SO/3_Operacions_en_binari.md
-          - "Bloc 4. Codificació de caràcters: ASCII i Unicode": SMX/M222SO/4_Codificacio_de_caracters.md
-          - "Bloc 5. Màquines virtuals amb VirtualBox": SMX/M222SO/5_VirtualBox.md
-          - "Bloc 6. Sistemes operatius lliures: les bases de Linux": SMX/M222SO/6_Sistemes_operatius_lliures.md
+          - Introducció:
+              - Bloc 1. Informació i dades: SMX/M222SO/1_Informacio_i_dades.md
+              - Bloc 2. Sistemes de numeració i conversions: SMX/M222SO/2_Sistemes_de_numeracio.md
+              - Bloc 3. Operacions en binari: SMX/M222SO/3_Operacions_en_binari.md
+              - "Bloc 4. Codificació de caràcters: ASCII i Unicode": SMX/M222SO/4_Codificacio_de_caracters.md
+              - "Bloc 5. Màquines virtuals amb VirtualBox": SMX/M222SO/5_VirtualBox.md
+          - Sistemes operatius lliures:
+              - "Bloc 6. Sistemes operatius lliures: les bases de Linux": SMX/M222SO/6_Sistemes_operatius_lliures.md
+              - "Bloc 7. Instal·lació de programes a GNU/Linux": SMX/M222SO/7_Instal_lacio_de_programes.md
+              - "Bloc 8. L’arbre de directoris i les ordres bàsiques": SMX/M222SO/8_Arbre_de_directoris.md
   - DAW:
       - Visio general: DAW/index.md
       - M614 Desplegament:
