@@ -884,6 +884,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="2. Ordres per treballar amb carpetes i fitxers">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pipes-combinar-ordres" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pipes: combinar ordres
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -970,10 +987,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#5-resum" class="md-nav__link">
+  <a href="#5-resum-de-les-ordres" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5. Resum
+        5. Resum de les ordres
       
     </span>
   </a>
@@ -2779,6 +2796,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="2. Ordres per treballar amb carpetes i fitxers">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pipes-combinar-ordres" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pipes: combinar ordres
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2865,10 +2899,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#5-resum" class="md-nav__link">
+  <a href="#5-resum-de-les-ordres" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5. Resum
+        5. Resum de les ordres
       
     </span>
   </a>
@@ -2954,8 +2988,25 @@
 <td>Mostra en forma d'arbre les carpetes i els fitxers a partir del lloc actual.</td>
 <td>Permet veure l'estructura creada.</td>
 </tr>
+<tr>
+<td><code>cat fitxer</code></td>
+<td>Mostra el contingut d'un fitxer de text.</td>
+<td><code>cat alumnes.txt</code> ensenya el text guardat a <code>alumnes.txt</code>.</td>
+</tr>
+<tr>
+<td><code>grep text fitxer</code></td>
+<td>Busca un text i mostra les línies on apareix.</td>
+<td><code>grep Anna alumnes.txt</code> mostra les línies que contenen «Anna».</td>
+</tr>
+<tr>
+<td><code>sort fitxer</code></td>
+<td>Mostra les línies d'un fitxer ordenades alfabèticament.</td>
+<td><code>sort alumnes.txt</code> ordena els noms.</td>
+</tr>
 </tbody>
 </table>
+<h3 id="pipes-combinar-ordres">Pipes: combinar ordres</h3>
+<p>La <strong>pipe</strong>, que s'escriu amb el símbol <code>|</code>, connecta dues ordres: passa el resultat de la primera com a informació d'entrada per a la segona. Així podem combinar ordres. El símbol es pot escriure amb <code>Alt Gr</code> + <code>1</code> en molts teclats catalans; en altres teclats pot variar.</p>
 <p><strong>Important:</strong> quan escrivim un camí com <code>pas1/Apunts.txt</code>, les carpetes del camí han d'existir. Per això, primer crearem <code>pas1</code>, <code>pas2</code> i <code>pas3</code>, i després hi crearem o hi copiarem fitxers.</p>
 <h2 id="3-practica-guiada">3. Pràctica guiada</h2>
 <p>Executa les ordres <strong>una per una</strong> i observa què passa. No copiïs els símbols <code>\</code> que poden aparèixer al final de les línies: només serveixen per separar les ordres en aquesta llista.</p>
@@ -3010,14 +3061,66 @@
 <p class="admonition-title">Si <code>tree</code> no funciona</p>
 <p>Pot ser que l'ordre <code>tree</code> no estigui instal·lada. En aquest cas, demana al professorat si la pots instal·lar amb el gestor de paquets explicat al bloc anterior. També pots consultar el contingut amb <code>ls -R</code>, que mostra recursivament les carpetes i els fitxers.</p>
 </div>
-<h2 id="5-resum">5. Resum</h2>
-<ul>
-<li>Les carpetes poden contenir altres carpetes i fitxers; per això la seva organització s'assembla a un arbre.</li>
-<li><code>pwd</code> mostra on som; <code>cd</code> ens permet canviar de carpeta i <code>cd ..</code> puja a la carpeta superior.</li>
-<li><code>mkdir</code> crea directoris i <code>touch</code> crea fitxers buits.</li>
-<li><code>cp</code> copia un fitxer i conserva l'original; <code>mv</code> el mou i el treu de la ubicació inicial.</li>
-<li><code>tree</code> representa visualment l'estructura a partir de la carpeta actual.</li>
-</ul>
+<h2 id="5-resum-de-les-ordres">5. Resum de les ordres</h2>
+<table>
+<thead>
+<tr>
+<th>Ordre o símbol</th>
+<th>Què fa?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cd camí</code></td>
+<td>Canvia a la carpeta indicada. <code>cd ..</code> puja a la carpeta superior.</td>
+</tr>
+<tr>
+<td><code>pwd</code></td>
+<td>Mostra el camí de la carpeta on som.</td>
+</tr>
+<tr>
+<td><code>mkdir nom</code></td>
+<td>Crea una carpeta nova.</td>
+</tr>
+<tr>
+<td><code>touch fitxer</code></td>
+<td>Crea un fitxer buit si encara no existeix.</td>
+</tr>
+<tr>
+<td><code>cp origen destí</code></td>
+<td>Copia un fitxer; manté l'original.</td>
+</tr>
+<tr>
+<td><code>mv origen destí</code></td>
+<td>Mou un fitxer o carpeta. També es pot fer servir per canviar-ne el nom.</td>
+</tr>
+<tr>
+<td><code>tree</code></td>
+<td>Mostra carpetes i fitxers en forma d'arbre.</td>
+</tr>
+<tr>
+<td><code>cat fitxer</code></td>
+<td>Mostra a la pantalla tot el contingut del fitxer, sense modificar-lo.</td>
+</tr>
+<tr>
+<td><code>grep text fitxer</code></td>
+<td>Cerca el text indicat i mostra les línies on apareix. A Linux, distingeix majúscules de minúscules.</td>
+</tr>
+<tr>
+<td><code>sort fitxer</code></td>
+<td>Mostra les línies del fitxer en ordre alfabètic; no modifica el fitxer.</td>
+</tr>
+<tr>
+<td><code>ordre1 | ordre2</code></td>
+<td>Passa a <code>ordre2</code> el resultat que produeix <code>ordre1</code>.</td>
+</tr>
+<tr>
+<td><code>man ordre</code></td>
+<td>Obre el manual de l'ordre per consultar què fa i quines opcions té.</td>
+</tr>
+</tbody>
+</table>
+<p>Per exemple, <code>man ls</code> obre el manual de <code>ls</code>. Dins del manual, les fletxes permeten moure's pel text i la tecla <code>q</code> serveix per sortir. Si no hi ha una pàgina de manual per a una ordre, el terminal ho indicarà; algunes ordres pròpies de la shell, com <code>cd</code>, poden tenir l'ajuda dins la mateixa shell.</p>
 
 
 
