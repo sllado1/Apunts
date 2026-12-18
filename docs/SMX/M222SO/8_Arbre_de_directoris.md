@@ -28,6 +28,13 @@ Un camí que comença per `/` és **absolut**: indica la ubicació des de l'arre
 | `cp origen destí` | Copia un fitxer; l'original es conserva. | `cp Apunts.txt pas2` en desa una còpia dins de `pas2`. |
 | `mv origen destí` | Mou un fitxer a un altre lloc. | `mv Notes.txt pas3` el treu de la ubicació original i el posa a `pas3`. |
 | `tree` | Mostra en forma d'arbre les carpetes i els fitxers a partir del lloc actual. | Permet veure l'estructura creada. |
+| `cat fitxer` | Mostra el contingut d'un fitxer de text. | `cat alumnes.txt` ensenya el text guardat a `alumnes.txt`. |
+| `grep text fitxer` | Busca un text i mostra les línies on apareix. | `grep Anna alumnes.txt` mostra les línies que contenen «Anna». |
+| `sort fitxer` | Mostra les línies d'un fitxer ordenades alfabèticament. | `sort alumnes.txt` ordena els noms. |
+
+### Pipes: combinar ordres
+
+La **pipe**, que s'escriu amb el símbol `|`, connecta dues ordres: passa el resultat de la primera com a informació d'entrada per a la segona. Així podem combinar ordres. El símbol es pot escriure amb `Alt Gr` + `1` en molts teclats catalans; en altres teclats pot variar.
 
 **Important:** quan escrivim un camí com `pas1/Apunts.txt`, les carpetes del camí han d'existir. Per això, primer crearem `pas1`, `pas2` i `pas3`, i després hi crearem o hi copiarem fitxers.
 
@@ -116,10 +123,40 @@ El punt `.` representa la carpeta actual (`practica3`). Les branques mostren qui
 !!! tip "Si `tree` no funciona"
     Pot ser que l'ordre `tree` no estigui instal·lada. En aquest cas, demana al professorat si la pots instal·lar amb el gestor de paquets explicat al bloc anterior. També pots consultar el contingut amb `ls -R`, que mostra recursivament les carpetes i els fitxers.
 
-## 5. Resum
+## 4. Enllaços durs i simbòlics
 
-- Les carpetes poden contenir altres carpetes i fitxers; per això la seva organització s'assembla a un arbre.
-- `pwd` mostra on som; `cd` ens permet canviar de carpeta i `cd ..` puja a la carpeta superior.
-- `mkdir` crea directoris i `touch` crea fitxers buits.
-- `cp` copia un fitxer i conserva l'original; `mv` el mou i el treu de la ubicació inicial.
-- `tree` representa visualment l'estructura a partir de la carpeta actual.
+Un **enllaç** permet accedir a un fitxer des d'un altre nom o camí. A Linux hi ha dos tipus principals:
+
+- **Enllaç dur (hard link):** és un altre nom per al mateix contingut del fitxer. Tots dos noms apunten a les mateixes dades. Si esborrem un dels noms, el contingut continua accessible des de l'altre. Es crea amb `ln origen enllaç`.
+- **Enllaç simbòlic o tou (soft link):** és un fitxer especial que guarda el camí cap a un altre fitxer o directori. Es crea amb `ln -s destí enllaç`. Si es mou o s'esborra el destí, l'enllaç pot deixar d'apuntar a un element existent.
+
+Exemple: des de `practica3`, crea primer un enllaç dur i després un de simbòlic a `pas1/Apunts.txt`:
+
+```bash
+ln pas1/Apunts.txt Apunts-dur.txt
+ln -s pas1/Apunts.txt Apunts-tou.txt
+```
+
+`Apunts-dur.txt` i `pas1/Apunts.txt` són dos noms per al mateix fitxer. `Apunts-tou.txt` apunta al camí `pas1/Apunts.txt`. Els enllaços durs normalment només es poden crear per a fitxers del mateix sistema de fitxers, no per a directoris; per això, per enllaçar directoris o crear enllaços entre sistemes de fitxers, es fan servir enllaços simbòlics.
+
+## 5. Bloc de Linux: resum de les ordres
+
+| Ordre o símbol | Què fa? |
+| --- | --- |
+| `cd camí` | Canvia a la carpeta indicada. `cd ..` puja a la carpeta superior i `cd "$HOME"` va a la carpeta personal. |
+| `pwd` | Mostra el camí de la carpeta on som. |
+| `mkdir nom` | Crea una carpeta nova. |
+| `touch fitxer` | Crea un fitxer buit si encara no existeix. |
+| `cp origen destí` | Copia un fitxer; manté l'original. |
+| `mv origen destí` | Mou un fitxer o carpeta. També es pot fer servir per canviar-ne el nom. |
+| `ln origen enllaç` | Crea un enllaç dur a un fitxer. |
+| `ln -s destí enllaç` | Crea un enllaç simbòlic cap a un fitxer o directori. |
+| `tree` | Mostra carpetes i fitxers en forma d'arbre. |
+| `ls -R` | Mostra recursivament les carpetes i els fitxers; és una alternativa a `tree`. |
+| `cat fitxer` | Mostra a la pantalla tot el contingut del fitxer, sense modificar-lo. |
+| `grep text fitxer` | Cerca el text indicat i mostra les línies on apareix. A Linux, distingeix majúscules de minúscules. |
+| `sort fitxer` | Mostra les línies del fitxer en ordre alfabètic; no modifica el fitxer. |
+| `ordre1 | ordre2` | Passa a `ordre2` el resultat que produeix `ordre1`. |
+| `man ordre` | Obre el manual de l'ordre per consultar què fa i quines opcions té. |
+
+Per exemple, `man ls` obre el manual de `ls`. Dins del manual, les fletxes permeten moure's pel text i la tecla `q` serveix per sortir. Si no hi ha una pàgina de manual per a una ordre, el terminal ho indicarà; algunes ordres pròpies de la shell, com `cd`, poden tenir l'ajuda dins la mateixa shell.
