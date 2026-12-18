@@ -15,4 +15,4 @@ Començarem amb una pregunta bàsica: **què són les dades amb què treballa un
 
 - [Bloc 6. Sistemes operatius lliures: les bases de Linux](6_Sistemes_operatius_lliures.md): programari lliure, distribucions GNU/Linux, escriptori, terminal i actualitzacions.
 - [Bloc 7. Instal·lació de programes a GNU/Linux](7_Instal_lacio_de_programes.md): paquets, repositoris i instal·lació amb APT.
-- [Bloc 8. L’arbre de directoris i les ordres bàsiques](8_Arbre_de_directoris.md): directoris, camins i ordres per crear, copiar i moure fitxers.
+- [Bloc 8. L’arbre de directoris i les ordres bàsiques](8_Arbre_de_directoris.md): directoris, camins, enllaços durs i simbòlics, i ordres per treballar amb fitxers.
