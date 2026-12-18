@@ -987,10 +987,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#5-resum-de-les-ordres" class="md-nav__link">
+  <a href="#4-enllacos-durs-i-simbolics" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5. Resum de les ordres
+        4. Enllaços durs i simbòlics
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-bloc-de-linux-resum-de-les-ordres" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Bloc de Linux: resum de les ordres
       
     </span>
   </a>
@@ -2899,10 +2910,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#5-resum-de-les-ordres" class="md-nav__link">
+  <a href="#4-enllacos-durs-i-simbolics" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5. Resum de les ordres
+        4. Enllaços durs i simbòlics
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-bloc-de-linux-resum-de-les-ordres" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Bloc de Linux: resum de les ordres
       
     </span>
   </a>
@@ -3061,7 +3083,18 @@
 <p class="admonition-title">Si <code>tree</code> no funciona</p>
 <p>Pot ser que l'ordre <code>tree</code> no estigui instal·lada. En aquest cas, demana al professorat si la pots instal·lar amb el gestor de paquets explicat al bloc anterior. També pots consultar el contingut amb <code>ls -R</code>, que mostra recursivament les carpetes i els fitxers.</p>
 </div>
-<h2 id="5-resum-de-les-ordres">5. Resum de les ordres</h2>
+<h2 id="4-enllacos-durs-i-simbolics">4. Enllaços durs i simbòlics</h2>
+<p>Un <strong>enllaç</strong> permet accedir a un fitxer des d'un altre nom o camí. A Linux hi ha dos tipus principals:</p>
+<ul>
+<li><strong>Enllaç dur (hard link):</strong> és un altre nom per al mateix contingut del fitxer. Tots dos noms apunten a les mateixes dades. Si esborrem un dels noms, el contingut continua accessible des de l'altre. Es crea amb <code>ln origen enllaç</code>.</li>
+<li><strong>Enllaç simbòlic o tou (soft link):</strong> és un fitxer especial que guarda el camí cap a un altre fitxer o directori. Es crea amb <code>ln -s destí enllaç</code>. Si es mou o s'esborra el destí, l'enllaç pot deixar d'apuntar a un element existent.</li>
+</ul>
+<p>Exemple: des de <code>practica3</code>, crea primer un enllaç dur i després un de simbòlic a <code>pas1/Apunts.txt</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>ln<span class="w"> </span>pas1/Apunts.txt<span class="w"> </span>Apunts-dur.txt
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>ln<span class="w"> </span>-s<span class="w"> </span>pas1/Apunts.txt<span class="w"> </span>Apunts-tou.txt
+</span></code></pre></div>
+<p><code>Apunts-dur.txt</code> i <code>pas1/Apunts.txt</code> són dos noms per al mateix fitxer. <code>Apunts-tou.txt</code> apunta al camí <code>pas1/Apunts.txt</code>. Els enllaços durs normalment només es poden crear per a fitxers del mateix sistema de fitxers, no per a directoris; per això, per enllaçar directoris o crear enllaços entre sistemes de fitxers, es fan servir enllaços simbòlics.</p>
+<h2 id="5-bloc-de-linux-resum-de-les-ordres">5. Bloc de Linux: resum de les ordres</h2>
 <table>
 <thead>
 <tr>
@@ -3072,7 +3105,7 @@
 <tbody>
 <tr>
 <td><code>cd camí</code></td>
-<td>Canvia a la carpeta indicada. <code>cd ..</code> puja a la carpeta superior.</td>
+<td>Canvia a la carpeta indicada. <code>cd ..</code> puja a la carpeta superior i <code>cd "$HOME"</code> va a la carpeta personal.</td>
 </tr>
 <tr>
 <td><code>pwd</code></td>
@@ -3095,8 +3128,20 @@
 <td>Mou un fitxer o carpeta. També es pot fer servir per canviar-ne el nom.</td>
 </tr>
 <tr>
+<td><code>ln origen enllaç</code></td>
+<td>Crea un enllaç dur a un fitxer.</td>
+</tr>
+<tr>
+<td><code>ln -s destí enllaç</code></td>
+<td>Crea un enllaç simbòlic cap a un fitxer o directori.</td>
+</tr>
+<tr>
 <td><code>tree</code></td>
 <td>Mostra carpetes i fitxers en forma d'arbre.</td>
+</tr>
+<tr>
+<td><code>ls -R</code></td>
+<td>Mostra recursivament les carpetes i els fitxers; és una alternativa a <code>tree</code>.</td>
 </tr>
 <tr>
 <td><code>cat fitxer</code></td>
