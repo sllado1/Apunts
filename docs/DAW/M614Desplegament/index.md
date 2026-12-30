@@ -29,6 +29,7 @@ Aquesta secció treballa el desplegament amb una idea central: entendre el proc�
 - [Bloc 8. Publicar amb Git Hooks](8_Git_Hooks_Publicacio.md)
 - [Bloc 9. Desplegar una aplicació amb Composer i Vite](9_Composer_i_Vite.md)
 - [Bloc 10. Muntar un servidor LAMP a Ubuntu i activar HTTPS](10_LAMP_Ubuntu_LetsEncrypt.md)
+- [Bloc 11. CI/CD amb GitHub Actions](11_CI_CD_GitHub_Actions.md)
 
 ## AWS
 
